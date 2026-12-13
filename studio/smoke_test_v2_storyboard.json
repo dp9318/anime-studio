@@ -1,0 +1,64 @@
+{
+  "title": "The Last Transmission Smoke Test V2",
+  "style_prefix": "1990s anime OVA, 2D cel animation, dark ink outlines, muted palette, film grain",
+  "negative_prompt": "3d render, cgi, photorealistic, modern glossy anime, extra fingers, bad anatomy, deformed face, inconsistent hair, neon green spots, green artifacts, color blotches, fluorescent green, text, watermark, signature",
+  "cadence_fps": 8,
+  "output_fps": 24,
+  "min_shot_duration": 1.5,
+  "dialogue_padding": 0.4,
+  "bgm": {
+    "enabled": true,
+    "path": "studio/audio/smoke_v2_score.wav",
+    "auto_generate": true,
+    "volume": 0.42,
+    "duck_ratio": 4.5,
+    "fade_in": 1.2,
+    "fade_out": 2.0,
+    "act1_gain": 0.85,
+    "act2_gain": 0.95,
+    "act3_gain": 1.00
+  },
+  "characters": {
+    "ren": {
+      "name": "Ren",
+      "voice": "en-US-AndrewNeural",
+      "visual_prompt": "1boy, 22yo Japanese man, short messy black hair, grey-blue eyes, charcoal oversized jacket, silver crescent pendant"
+    },
+    "sora": {
+      "name": "Sora",
+      "voice": "en-US-ChristopherNeural",
+      "visual_prompt": "voice only"
+    },
+    "narrator": {
+      "name": "",
+      "voice": "en-US-AndrewNeural",
+      "visual_prompt": ""
+    }
+  },
+  "shots": [
+    {
+      "id": "v2_shot_03_control_room",
+      "characters": ["ren"],
+      "prompt": "over-the-shoulder interior shot, young man sitting at cluttered vintage radio desk in dark control room, rain-streaked window, abandoned neon city outside, warm amber desk lamp, cold blue moonlight",
+      "speaker": "narrator",
+      "dialogue": "I stayed behind, listening to the silence.",
+      "seed": 199503
+    },
+    {
+      "id": "v2_shot_06_frontal_closeup",
+      "characters": ["ren"],
+      "prompt": "frontal close-up portrait of face and eyes, eye-level camera, looking straight forward, slight recognition, dark navy shadows, cold blue key light, subtle amber reflection in pupils",
+      "speaker": "narrator",
+      "dialogue": "Until one night, the voice called my name.",
+      "seed": 199506
+    },
+    {
+      "id": "v2_shot_14_beside_radio",
+      "characters": ["ren"],
+      "prompt": "medium close-up side profile beside vintage analog shortwave radio on wooden desk, warm amber indicator lamp on face, dark control room, quiet grief, single tear",
+      "speaker": "sora",
+      "dialogue": "Goodnight, big brother.",
+      "seed": 199514
+    }
+  ]
+}

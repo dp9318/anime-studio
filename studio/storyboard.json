@@ -1,0 +1,47 @@
+{
+  "title": "Neon Rain Ronin",
+  "style_prefix": "1990s retro anime, cel shaded, hand-drawn animation, vintage OVA aesthetic, clean lineart, film grain",
+  "negative_prompt": "3d, cgi, photorealistic, modern digital gradient, watermark, text, blurry, lowres, bad anatomy, extra fingers",
+  "cadence_fps": 8,
+  "output_fps": 24,
+  "min_shot_duration": 1.5,
+  "dialogue_padding": 0.4,
+  "characters": {
+    "kenji": {
+      "name": "Kenji",
+      "voice": "en-US-AndrewNeural",
+      "visual_prompt": "lone young samurai, messy black hair, tattered dark indigo haori coat, katana at waist, sharp eyes"
+    },
+    "akira": {
+      "name": "Akira",
+      "voice": "en-US-AvaNeural",
+      "visual_prompt": "cyberpunk courier girl, short silver bob haircut, red leather jacket, glowing visor"
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_001",
+      "characters": ["kenji"],
+      "prompt": "standing on a rainy neon rooftop at night, city skyline reflections, dramatic rim lighting",
+      "speaker": "kenji",
+      "dialogue": "The rain never washes this city clean. Only steel remembers.",
+      "seed": 199501
+    },
+    {
+      "id": "shot_002",
+      "characters": ["akira"],
+      "prompt": "stepping out of steamy alley shadows, neon kanji signs behind her, wind blowing coat",
+      "speaker": "akira",
+      "dialogue": "You're late, Ronin. The syndicate already moved the package.",
+      "seed": 199502
+    },
+    {
+      "id": "shot_003",
+      "characters": ["kenji", "akira"],
+      "prompt": "wide shot facing each other on wet asphalt, glowing reflections, tense standoff",
+      "speaker": "kenji",
+      "dialogue": "Then we take it back before midnight.",
+      "seed": 199503
+    }
+  ]
+}

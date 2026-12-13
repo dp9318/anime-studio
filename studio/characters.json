@@ -1,0 +1,22 @@
+{
+  "ren": {
+    "name": "Ren",
+    "voice": "en-US-AndrewNeural",
+    "danbooru_tags": "1boy, solo, 22yo, young man, messy black hair, grey-blue eyes, pale skin, charcoal oversized jacket, dark inner shirt, silver crescent pendant",
+    "visual_prompt": "1boy, solo, 22yo, young man, messy black hair, grey-blue eyes, pale skin, charcoal oversized jacket, dark inner shirt, silver crescent pendant",
+    "ref_image": "assets/refs/ren.png"
+  },
+  "sora": {
+    "name": "Sora",
+    "voice": "en-US-ChristopherNeural",
+    "danbooru_tags": "1boy, child, younger brother, soft dark hair, silver crescent pendant, gentle smile",
+    "visual_prompt": "1boy, child, younger brother, soft dark hair, silver crescent pendant, gentle smile",
+    "ref_image": "assets/refs/sora.png"
+  },
+  "narrator": {
+    "name": "",
+    "voice": "en-US-AndrewNeural",
+    "danbooru_tags": "",
+    "visual_prompt": ""
+  }
+}

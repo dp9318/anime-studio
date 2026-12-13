@@ -1,0 +1,172 @@
+{
+  "title": "The Last Transmission (Hindi)",
+  "style_prefix": "1990s anime OVA, 2D cel animation, dark ink outlines, muted palette, subtle film grain",
+  "negative_prompt": "3d render, cgi, photorealistic, modern glossy anime, extra fingers, bad anatomy, deformed face, inconsistent hair, neon green spots, green artifacts, color blotches, fluorescent green, text, watermark, signature",
+  "cadence_fps": 8,
+  "output_fps": 24,
+  "min_shot_duration": 2.0,
+  "dialogue_padding": 0.6,
+  "bgm": {
+    "enabled": true,
+    "volume": 0.36,
+    "duck_ratio": 4.5,
+    "fade_in": 1.2,
+    "fade_out": 3.5,
+    "act1_gain": 0.85,
+    "act2_gain": 0.95,
+    "act3_gain": 1.00
+  },
+  "characters": {
+    "ren": {
+      "name": "रेन",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "visual_prompt": "1boy, 22yo Japanese man, short messy black hair, grey-blue eyes, charcoal oversized jacket, silver crescent pendant"
+    },
+    "sora": {
+      "name": "सोरा",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-6%",
+      "pitch": "+12Hz",
+      "visual_prompt": "younger brother voice"
+    },
+    "future_ren": {
+      "name": "भविष्य का रेन",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-10%",
+      "pitch": "-8Hz",
+      "radio_filter": true,
+      "visual_prompt": "radio voice"
+    },
+    "narrator": {
+      "name": "",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "visual_prompt": ""
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_01_forgotten_city",
+      "characters": [],
+      "prompt": "extreme wide establishing shot from high rooftop, vast abandoned Neo-Tokyo skyline 2096, distant transmission tower silhouette, rainy blue-black atmospheric haze, sparse cyan and magenta neon signs, no people",
+      "speaker": "narrator",
+      "dialogue": "2096 में, इस शहर ने अपने लोगों को जवाब देना बंद कर दिया।",
+      "seed": 199501
+    },
+    {
+      "id": "shot_02_empty_streets",
+      "characters": [],
+      "prompt": "street-level low-angle wide shot, wet asphalt pavement, deserted futuristic Tokyo street toward distant radio tower, cold blue streetlights, faded neon puddle reflections, rain ripples, drifting steam",
+      "speaker": "narrator",
+      "dialogue": "सड़कें तो बची रहीं, पर इन्हें घर कहने वाला कोई नहीं था।",
+      "seed": 199502
+    },
+    {
+      "id": "shot_03_the_operator",
+      "characters": ["ren"],
+      "prompt": "over-the-shoulder interior shot, young man sitting at cluttered vintage radio desk in dark control room, rain-streaked window, abandoned neon city outside, warm amber desk lamp, cold blue moonlight",
+      "speaker": "narrator",
+      "dialogue": "मैं यहीं रुक गया, इस सन्नाटे को सुनता रहा।",
+      "seed": 199503
+    },
+    {
+      "id": "shot_04_searching",
+      "characters": ["ren"],
+      "prompt": "extreme close-up insert shot, man's right hand turning tuning dial on vintage analog shortwave radio, charcoal jacket sleeve, warm amber desk lamp light, deep blue-black shadows",
+      "speaker": "narrator",
+      "dialogue": "हर रात, मैं किसी इंसान की आवाज़ तलाशता था।",
+      "seed": 199504
+    },
+    {
+      "id": "shot_05_static",
+      "characters": [],
+      "prompt": "straight-on extreme close-up of vintage analog radio receiver, speaker grille and warm amber backlit frequency dial on dark worn desk, subtle static texture, deep blue-black room shadows",
+      "speaker": "narrator",
+      "dialogue": "ज़्यादातर रातों में, बस सन्नाटा और शोर ही लौटता।",
+      "seed": 199505
+    },
+    {
+      "id": "shot_06_his_name",
+      "characters": ["ren"],
+      "prompt": "frontal close-up portrait of face and eyes, eye-level camera, looking straight forward, slight recognition, dark navy shadows, cold blue key light, subtle amber reflection in pupils",
+      "speaker": "narrator",
+      "dialogue": "फिर एक रात, उस आवाज़ ने मेरा नाम पुकारा।",
+      "seed": 199506
+    },
+    {
+      "id": "shot_07_impossible_date",
+      "characters": [],
+      "prompt": "slight Dutch-angle close-up looking down at vintage shortwave radio frequency display, glowing amber phosphor dial, red warning indicator lamp, dark control room shadows",
+      "speaker": "narrator",
+      "dialogue": "वो बिल्कुल मेरी तरह थी—बस तीस साल ज़्यादा बूढ़ी।",
+      "seed": 199507
+    },
+    {
+      "id": "shot_08_the_warning",
+      "characters": ["ren"],
+      "prompt": "medium close-up side profile seated at radio desk, tense disbelieving expression, narrow red warning light across face, cool blue room shadow, out-of-focus radio foreground",
+      "speaker": "narrator",
+      "dialogue": "फिर भविष्य से एक चेतावनी आई।",
+      "seed": 199508
+    },
+    {
+      "id": "shot_09_final_call",
+      "characters": [],
+      "prompt": "low-angle extreme close-up of vintage radio speaker grille, ominous imposing angle, glowing red warning lamp and amber indicators, deep black shadows",
+      "speaker": "future_ren",
+      "dialogue": "जब बत्तियाँ बुझ जाएँ, तो आखिरी कॉल मत उठाना।",
+      "seed": 199509
+    },
+    {
+      "id": "shot_10_the_photograph",
+      "characters": ["ren"],
+      "prompt": "high-angle over-the-shoulder close shot, hand reaching toward faded printed photograph on wooden desk, charcoal jacket sleeve, warm amber desk lamp pool of light, cold blue room",
+      "speaker": "narrator",
+      "dialogue": "मैं मुड़ा, और मुझे एक पुरानी तस्वीर मिली जिसे मैं भूल चुका था।",
+      "seed": 199510
+    },
+    {
+      "id": "shot_11_two_brothers",
+      "characters": [],
+      "prompt": "top-down close-up of faded vintage printed photograph lying on worn wooden desk, two young Japanese brothers standing together smiling gently, warm sepia colors, worn photo corners",
+      "speaker": "narrator",
+      "dialogue": "वहाँ सोरा था, मेरा छोटा भाई, मेरे बगल में मुस्कुराता हुआ।",
+      "seed": 199511
+    },
+    {
+      "id": "shot_12_the_memory",
+      "characters": ["ren"],
+      "prompt": "frontal extreme close-up of eyes and upper face looking downward, restrained grief, single small tear along lower eyelid, soft amber reflection in eyes, deep navy shadows",
+      "speaker": "narrator",
+      "dialogue": "जिस रात हम भागे, अंधेरे में मेरा हाथ उससे छूट गया था।",
+      "seed": 199512
+    },
+    {
+      "id": "shot_13_familiar_voice",
+      "characters": ["ren"],
+      "prompt": "three-quarter close-up of vintage radio in foreground, warm steady amber indicator light, seated silhouette of young man softly out of focus in background, quiet dark control room",
+      "speaker": "narrator",
+      "dialogue": "तभी एक जानी-पहचानी आवाज़ लौटी, पहले से कहीं ज़्यादा नरम।",
+      "seed": 199513
+    },
+    {
+      "id": "shot_14_goodnight",
+      "characters": ["ren"],
+      "prompt": "medium close-up side profile beside vintage analog shortwave radio on wooden desk, warm amber indicator lamp on face, dark control room, quiet grief, single tear",
+      "speaker": "sora",
+      "dialogue": "शुभरात्रि, बड़े भैया।",
+      "seed": 199514
+    },
+    {
+      "id": "shot_15_the_answer",
+      "characters": ["ren"],
+      "prompt": "extreme wide rear shot inside dark radio tower room, small seated silhouette looking out rain-covered window at vast Neo-Tokyo skyline, city neon lights fading into darkness, tiny warm amber radio light",
+      "speaker": "ren",
+      "dialogue": "शुभरात्रि, सोरा।",
+      "seed": 199515
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+# ============================================================================
+#  1990s Anime Studio
+#  Published scope: ONLY the `studio/` folder (plus this file).
+#  Everything else at the repository root stays local.
+# ============================================================================
+
+/*
+!/.gitignore
+!/studio/
+
+# ============================================================================
+#  SECRETS / CREDENTIALS / MACHINE IDENTITY  - never commit these
+#  (these patterns also apply inside studio/)
+# ============================================================================
+# Environment / dotenv files (any variant, any depth)
+.env
+.env.*
+*.env
+.envrc
+*.envrc
+env.bak
+.env.bak
+
+# Key material, certificates, keystores
+*.pem
+*.key
+*.keychain
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+*.ppk
+*.asc
+*.gpg
+*.kdbx
+
+# SSH / GPG / cloud CLI credentials
+.ssh/
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+.gnupg/
+.aws/
+.azure/
+.gcloud/
+.config/gcloud/
+kubeconfig
+.kube/
+config.json.bak
+
+# Package manager / VCS auth tokens
+.npmrc
+.yarnrc.yml
+.pypirc
+.netrc
+_netrc
+.git-credentials
+.gitcookies
+.htpasswd
+.htaccess
+cookies.txt
+auth.json
+token.json
+credentials.json
+secrets.json
+*.token
+*.session
+
+# Anything that looks like a secret by name
+*secret*
+*credential*
+*apikey*
+*api_key*
+*access_key*
+*private_key*
+password*
+passwd*
+*.kdb
+wallet.dat
+service-account*.json
+
+# Browser / app profiles that can carry logins
+User Data/
+Cookies
+Login Data
+Local State
+
+# ============================================================================
+#  GENERATED MEDIA  - big, reproducible, and expensive to push
+#  (the pipeline in studio/*.py + ComfyUI regenerates all of it)
+# ============================================================================
+# Rendered frame folders
+studio/renders/
+studio/renders_*/
+
+# Assembled movies / HyperFrames build output
+studio/movies/
+studio/last_transmission/exports/
+studio/**/exports/
+studio/**/out/
+studio/**/output/
+
+# HyperFrames local build state (contains absolute C:\Users\... paths)
+.hyperframes/
+
+# Video / audio containers
+*.mp4
+*.m4v
+*.mkv
+*.mov
+*.avi
+*.webm
+*.flv
+*.wmv
+*.gif
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.aiff
+
+# Image frames / upscales
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.exr
+*.psd
+*.kra
+*.blend1
+
+# Model weights and caches (multi-GB, re-downloadable)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.engine
+*.trt
+*.h5
+*.pb
+models/
+checkpoints/
+loras/
+.ollama/
+.cache/
+.cache-hf/
+huggingface/
+
+# ============================================================================
+#  PYTHON / NODE ARTEFACTS
+# ============================================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.eggs/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+.python-version
+pip-wheel-metadata/
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+bun.lockb
+npm-debug.log*
+yarn-error.log*
+
+# ============================================================================
+#  OS / EDITOR / SYSTEM JUNK  - keeps the repo clean and avoids leaking paths
+# ============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+._*
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+*.bak
+*.tmp
+*.temp
+*.log
+logs/
+*.pid
+*.stackdump
+Crashpad/
+*.dmp
+*.core
+core.[0-9]*
+hiberfil.sys
+pagefile.sys
+swapfile.sys
+System Volume Information/
