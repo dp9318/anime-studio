@@ -1,0 +1,62 @@
+{
+  "brand_name": "Dark Folklore 2D Story Reels",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 24
+  },
+  "palette": {
+    "midnight_base": "#0B0D14",
+    "slate_shadow": "#161B26",
+    "eerie_crimson": "#E63946",
+    "envy_amber": "#F4C430",
+    "spectral_mist": "#8D99AE",
+    "caption_white": "#F8F9FA",
+    "pitch_black": "#000000"
+  },
+  "typography": {
+    "caption_font": "\"Montserrat\", \"Poppins\", \"Segoe UI\", sans-serif",
+    "caption_weight": 800,
+    "caption_size_px": 42,
+    "line_height": 1.25,
+    "max_width_px": 820,
+    "max_lines": 2,
+    "words_per_beat": [3, 6],
+    "safe_zone_bottom_pct": 14,
+    "max_caption_height_pct": 12,
+    "safe_zone_right_px": 140,
+    "highlight_syntax": {
+      "*word*": "eerie_crimson",
+      "~word~": "envy_amber"
+    },
+    "unescape_quotes": true
+  },
+  "channel_branding": {
+    "channel_handle": "",
+    "watermark_opacity": 0.32,
+    "watermark_position": "top-left",
+    "end_card": {
+      "background": "#000000",
+      "text_color": "#E63946",
+      "font_weight": 900,
+      "black_hold_sec": 1.2
+    }
+  },
+  "motion_dna": {
+    "default_ease": "power2.inOut",
+    "snap_ease": "power3.out",
+    "pendulum_ease": "sine.inOut",
+    "blink_interval_sec": 3.2,
+    "idle_breathe_scale_y": 1.015,
+    "handheld_drift": {
+      "x_px": 6,
+      "y_px": 8,
+      "rot_deg": 0.45,
+      "period_sec": 4.5
+    },
+    "jumpscare_strobe_frames": 2,
+    "vignette_opacity": 0.72,
+    "grain_opacity": 0.06
+  }
+}

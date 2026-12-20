@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <radialGradient id="streetMist" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1E273B"/>
+      <stop offset="100%" stop-color="#05070B"/>
+    </radialGradient>
+    <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4C430" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#F4C430" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F4C430" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="puddleRef" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F4C430" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#streetMist)"/>
+  <ellipse cx="540" cy="1120" rx="520" ry="180" fill="#8D99AE" opacity="0.09"/>
+  <!-- Iron Gate Pillars -->
+  <rect x="195" y="480" width="60" height="1140" fill="#0B0E17" stroke="#2D374F" stroke-width="4"/>
+  <rect x="825" y="480" width="60" height="1140" fill="#0B0E17" stroke="#2D374F" stroke-width="4"/>
+  <!-- Peeling rust & paint patches on pillars -->
+  <path d="M198 640 Q220 660 205 710 L198 710 Z" fill="#3D1E1A" opacity="0.7"/>
+  <path d="M882 880 Q860 910 875 960 L882 960 Z" fill="#3D1E1A" opacity="0.7"/>
+  <!-- Iron gate bars -->
+  <g stroke="#1C2333" stroke-width="18">
+    <line x1="315" y1="530" x2="315" y2="1580"/>
+    <line x1="405" y1="530" x2="405" y2="1580"/>
+    <line x1="495" y1="530" x2="495" y2="1580"/>
+    <line x1="585" y1="530" x2="585" y2="1580"/>
+    <line x1="675" y1="530" x2="675" y2="1580"/>
+    <line x1="765" y1="530" x2="765" y2="1580"/>
+  </g>
+  <!-- Rust spots on gate bars -->
+  <g fill="#4A251D" opacity="0.55">
+    <rect x="307" y="780" width="16" height="45" rx="4"/><rect x="487" y="1020" width="16" height="60" rx="4"/>
+    <rect x="667" y="690" width="16" height="50" rx="4"/>
+  </g>
+  <rect x="250" y="610" width="580" height="24" fill="#121723"/>
+  <rect x="250" y="1360" width="580" height="24" fill="#121723"/>
+  <!-- Volumetric Streetlamp Cone + Dust Motes -->
+  <circle cx="195" cy="405" r="28" fill="#F4C430" opacity="0.9"/>
+  <polygon points="180,420 210,420 430,1360 15,1360" fill="url(#lampCone)"/>
+  <g fill="#FFE8A3" opacity="0.55">
+    <circle cx="170" cy="560" r="3"/><circle cx="235" cy="640" r="2.5"/><circle cx="145" cy="790" r="3.5"/>
+    <circle cx="270" cy="880" r="2"/><circle cx="195" cy="990" r="3"/><circle cx="125" cy="1120" r="2.5"/>
+  </g>
+  <!-- Wet ground & puddle reflection -->
+  <rect x="0" y="1580" width="1080" height="340" fill="#06070B"/>
+  <ellipse cx="260" cy="1710" rx="190" ry="38" fill="url(#puddleRef)"/>
+</svg>

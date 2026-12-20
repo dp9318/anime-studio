@@ -34,12 +34,14 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pose_guides as pg  # noqa: E402
 import prompt_compiler as pc  # noqa: E402
 
 
 DEFAULT_COMFYUI_URL = "http://127.0.0.1:8188"
 DEFAULT_CHECKPOINT = "Counterfeit-V3.0_fp16.safetensors"
 DEFAULT_VAE = "vae-ft-mse-840000-ema-pruned.safetensors"
+DEFAULT_CONTROLNET = "t2iadapter_canny_sd15v2.pth"
 DEFAULT_MOTION_MODEL = "v3_sd15_mm.ckpt"
 DEFAULT_ADAPTER_LORA = "v3_sd15_adapter.ckpt"
 DEFAULT_REALESRGAN_BIN = r"d:\proj\Video Gen\tools\realesrgan\realesrgan-ncnn-vulkan.exe"
@@ -89,6 +91,10 @@ def build_hybrid_workflow(
     second_pass: bool = False,
     ref_image_name: str | None = None,
     denoise: float = 0.66,
+    control_image_name: str | None = None,
+    controlnet_name: str = DEFAULT_CONTROLNET,
+    control_strength: float = 0.60,
+    control_end: float = 0.65,
     filename_prefix: str = "shot_001",
 ) -> dict[str, Any]:
     """Build ComfyUI API workflow for cinematic_still or animated_hero."""
@@ -167,6 +173,26 @@ def build_hybrid_workflow(
             latent_ref = ["32", 0]
         sampler_denoise = denoise
 
+    pos_ref: list[Any] = ["4", 0]
+    neg_ref: list[Any] = ["5", 0]
+    if control_image_name:
+        workflow["40"] = {"class_type": "ControlNetLoader", "inputs": {"control_net_name": controlnet_name}}
+        workflow["41"] = {"class_type": "LoadImage", "inputs": {"image": control_image_name}}
+        workflow["42"] = {
+            "class_type": "ControlNetApplyAdvanced",
+            "inputs": {
+                "positive": pos_ref,
+                "negative": neg_ref,
+                "control_net": ["40", 0],
+                "image": ["41", 0],
+                "strength": float(control_strength),
+                "start_percent": 0.0,
+                "end_percent": float(control_end),
+            },
+        }
+        pos_ref = ["42", 0]
+        neg_ref = ["42", 1]
+
     workflow["7"] = {
         "class_type": "KSampler",
         "inputs": {
@@ -177,8 +203,8 @@ def build_hybrid_workflow(
             "scheduler": scheduler,
             "denoise": sampler_denoise,
             "model": model_ref,
-            "positive": ["4", 0],
-            "negative": ["5", 0],
+            "positive": pos_ref,
+            "negative": neg_ref,
             "latent_image": latent_ref,
         },
     }
@@ -226,9 +252,12 @@ def queue_prompt(comfyui_url: str, workflow: dict[str, Any], client_id: str) -> 
 def wait_for_completion(comfyui_url: str, prompt_id: str, poll_interval: float = 2.0) -> dict[str, Any]:
     history_url = f"{comfyui_url.rstrip('/')}/history/{prompt_id}"
     while True:
-        history = http_json(history_url)
-        if prompt_id in history:
-            return history[prompt_id]
+        try:
+            history = http_json(history_url, timeout=60)
+            if prompt_id in history:
+                return history[prompt_id]
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
         time.sleep(poll_interval)
 
 
@@ -385,6 +414,28 @@ def assemble_animated_hero_mp4(
     return output_mp4
 
 
+def _warm_basemodel(comfyui_url: str, checkpoint: str) -> None:
+    """Run a tiny 1-step 64x64 BaseModel pass so ComfyUI stages BaseModel before AnimateDiff."""
+    wf = {
+        "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": checkpoint}},
+        "2": {"class_type": "CLIPTextEncode", "inputs": {"text": "warmup", "clip": ["1", 1]}},
+        "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["1", 1]}},
+        "4": {"class_type": "EmptyLatentImage", "inputs": {"width": 64, "height": 64, "batch_size": 1}},
+        "5": {
+            "class_type": "KSampler",
+            "inputs": {
+                "seed": 1, "steps": 1, "cfg": 1.0,
+                "sampler_name": "euler", "scheduler": "normal", "denoise": 1.0,
+                "model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0], "latent_image": ["4", 0],
+            },
+        },
+        "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}},
+        "7": {"class_type": "PreviewImage", "inputs": {"images": ["6", 0]}},
+    }
+    pid = queue_prompt(comfyui_url, wf, str(uuid.uuid4()))
+    wait_for_completion(comfyui_url, pid, poll_interval=0.5)
+
+
 def render_shot(
     prompt: str = "",
     negative_prompt: str = "",
@@ -411,6 +462,10 @@ def render_shot(
     second_pass: bool = False,
     ref_image: str | None = None,
     denoise: float = 0.66,
+    blocking_preset: str | None = None,
+    controlnet_name: str = DEFAULT_CONTROLNET,
+    control_strength: float = 0.60,
+    control_end: float = 0.65,
     duration: float = 3.5,
     camera_move: str = "push_in",
     atmosphere: str = "rain",
@@ -447,6 +502,12 @@ def render_shot(
         else:
             ref_server_name = ref_image
 
+    control_server_name: str | None = None
+    if blocking_preset:
+        guide_path = pg.generate_blocking_guide(blocking_preset, out_root / "_guides")
+        control_server_name = upload_image_to_comfyui(comfyui_url, guide_path)
+        print(f"[comfyui] Uploaded blocking guide {guide_path.name} -> {control_server_name}")
+
     shot_dir = out_root / shot_name
     raw_dir = shot_dir / "raw"
     upscaled_dir = shot_dir / f"upscaled_{upscale_factor}x"
@@ -470,14 +531,23 @@ def render_shot(
         second_pass=second_pass,
         ref_image_name=ref_server_name,
         denoise=denoise,
+        control_image_name=control_server_name,
+        controlnet_name=controlnet_name,
+        control_strength=control_strength,
+        control_end=control_end,
         filename_prefix=shot_name,
     )
+
+    if is_hero:
+        _warm_basemodel(comfyui_url, checkpoint)
 
     client_id = str(uuid.uuid4())
     print(f"[comfyui] Submitting '{shot_name}' (mode={motion_mode}, sampler={sampler_name}/{scheduler}, cfg={cfg})...")
     prompt_id = queue_prompt(comfyui_url, workflow, client_id)
     job_history = wait_for_completion(comfyui_url, prompt_id)
     saved = download_output_images(comfyui_url, job_history, raw_dir)
+    if not saved:
+        raise RuntimeError(f"ComfyUI returned 0 frames for '{shot_name}' (check ComfyUI log for node/VRAM errors).")
     print(f"[comfyui] Downloaded {len(saved)} frame(s) to {raw_dir}")
 
     qc_green = check_neon_green_artifacts(saved)
@@ -530,6 +600,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--second-pass", action="store_true", help="Enable 2nd latent refine pass on cinematic_still")
     p.add_argument("--ref-image", help="Local path or ComfyUI filename for img2img reference conditioning")
     p.add_argument("--denoise", type=float, default=0.66)
+    p.add_argument("--blocking-preset", help="Optional pose_guides preset or PNG path for ControlNet/T2I-Adapter")
+    p.add_argument("--control-strength", type=float, default=0.60)
+    p.add_argument("--control-end", type=float, default=0.65)
     p.add_argument("--duration", type=float, default=3.5, help="Target duration for cinematic_still MP4")
     p.add_argument("--camera-move", default="push_in", choices=["push_in", "pan_right", "drift"])
     p.add_argument("--atmosphere", default="rain", choices=["rain", "crt", "dust", "none"])
@@ -560,6 +633,9 @@ def main() -> int:
             second_pass=args.second_pass,
             ref_image=args.ref_image,
             denoise=args.denoise,
+            blocking_preset=args.blocking_preset,
+            control_strength=args.control_strength,
+            control_end=args.control_end,
             duration=args.duration,
             camera_move=args.camera_move,
             atmosphere=args.atmosphere,

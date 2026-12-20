@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>2D Story Reels — 8s Motion Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0D14; }
+    #root {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      font-family: "Montserrat", "Segoe UI", sans-serif; color: #F8F9FA;
+    }
+    .scene { position: absolute; inset: 0; overflow: hidden; }
+    .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 20;
+      background: radial-gradient(circle, transparent 46%, rgba(0,0,0,0.78) 100%);
+    }
+    .watermark {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      font-size: 28px; font-weight: 800; letter-spacing: 3px; opacity: 0.35; z-index: 25;
+    }
+    .caption {
+      position: absolute; left: 8%; right: 14%; bottom: 14%;
+      text-align: center; font-size: 54px; font-weight: 800; line-height: 1.28;
+      text-shadow: 0 5px 14px rgba(0,0,0,0.95), 0 0 4px #000; z-index: 25;
+    }
+    .hl-red { color: #E63946; }
+    .hl-amber { color: #F4C430; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8.00" data-width="1080" data-height="1920" data-fps="24">
+    <!-- Scene 1 (0 - 2.0s): Twilight House + Chappal Swing -->
+    <div id="sc1" class="scene" data-start="0" data-duration="2.00" data-track-index="0">
+      <img class="bg" src="../../assets/backgrounds/bg_twilight_house.svg" />
+      <img id="chappal" src="../../assets/props/torn_chappal_rope.svg" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);width:260px;" />
+      <div class="caption">Darwaze par <span class="hl-red">FATI CHAPPAL</span></div>
+    </div>
+
+    <!-- Scene 2 (2.0 - 4.0s): Threshold Gate + Envious Passerby -->
+    <div id="sc2" class="scene" data-start="2.00" data-duration="2.00" data-track-index="0">
+      <img class="bg" src="../../assets/backgrounds/bg_threshold_gate.svg" />
+      <img id="passerby" src="../../assets/characters/envious_passerby.svg" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:740px;" />
+      <div class="caption">Aur <span class="hl-amber">BURI NAZAR</span> ka khel...</div>
+    </div>
+
+    <!-- Scene 3 (4.0 - 6.2s): Narrator Room + Shadow Creep -->
+    <div id="sc3" class="scene" data-start="4.00" data-duration="2.20" data-track-index="0">
+      <img class="bg" src="../../assets/backgrounds/bg_narrator_room.svg" />
+      <img id="shadow" src="../../assets/characters/shadow_entity.svg" style="position:absolute;right:40px;bottom:340px;width:480px;" />
+      <img id="narrator" src="../../assets/characters/narrator.svg" style="position:absolute;bottom:0;left:80px;width:720px;" />
+      <div class="caption">Darwaze ke peeche <span class="hl-red">KOI THA</span></div>
+    </div>
+
+    <!-- Scene 4 (6.2 - 8.0s): Strobe + End Card -->
+    <div id="sc4-strobe1" class="scene" data-start="6.20" data-duration="0.08" data-track-index="0" style="background:#E63946;"></div>
+    <div id="sc4-strobe2" class="scene" data-start="6.28" data-duration="0.08" data-track-index="0" style="background:#FFFFFF;"></div>
+    <div id="sc4-end" class="scene" data-start="6.36" data-duration="1.64" data-track-index="0" style="background:#000000;display:flex;align-items:center;justify-content:center;padding:80px;text-align:center;">
+      <div style="color:#E63946;font-size:68px;font-weight:900;letter-spacing:3px;">CHAPPAL LATKANI THI...</div>
+    </div>
+
+    <div class="vignette" data-layout-ignore></div>
+    <div class="watermark" data-start="0" data-duration="6.20" data-track-index="2">@HANDLE_PLACEHOLDER</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#chappal', { rotation: -12 }, { rotation: 12, duration: 2.0, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#passerby', { scale: 0.96, y: 20 }, { scale: 1.04, y: 0, duration: 2.0, ease: 'power2.inOut' }, 2.0);
+    tl.fromTo('#shadow', { x: 90, scale: 0.8, opacity: 0.5 }, { x: -40, scale: 1.05, opacity: 1, duration: 2.2, ease: 'power1.inOut' }, 4.0);
+    window.__hf = { seek: (t) => tl.seek(t) };
+  </script>
+</body>
+</html>

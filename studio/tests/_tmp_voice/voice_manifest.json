@@ -1,0 +1,10 @@
+[
+  {
+    "file": "exhale.wav",
+    "text": "*heavy exhale*",
+    "backend": "stage_direction_sfx",
+    "device": "cpu",
+    "subtitle_hide": true,
+    "sfx_source": "d:\\proj\\Video Gen\\Animation Studio\\assets\\sfx\\vocals\\heavy_exhale.wav"
+  }
+]

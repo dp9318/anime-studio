@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.7  0 0 0 0 0.7  0 0 0 0 0.7  0 0 0 0.06 0"/>
+      <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
+    <linearGradient id="bottomScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0D14" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#0B0D14" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#080A10"/>
+  <!-- 3 Weathered Case-File Scrapbook Cards with tape corners -->
+  <!-- Panel 1: Kala Teeka -->
+  <g id="panel_kala_teeka" transform="rotate(-1.2 540 325)">
+    <rect x="65" y="120" width="950" height="410" rx="14" fill="#141924" stroke="#6C757D" stroke-width="4" filter="url(#paperGrain)"/>
+    <rect x="85" y="96" width="110" height="34" transform="rotate(-18 140 113)" fill="#D9C5A0" opacity="0.45"/>
+    <rect x="885" y="98" width="110" height="34" transform="rotate(16 940 115)" fill="#D9C5A0" opacity="0.45"/>
+    <circle cx="540" cy="300" r="115" fill="#D2946C" stroke="#0B0D14" stroke-width="6"/>
+    <path d="M468 232 Q540 196 612 232" fill="none" stroke="#0B0D14" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="496" cy="292" r="13" fill="#0B0D14"/><circle cx="584" cy="292" r="13" fill="#0B0D14"/>
+    <path d="M514 348 Q540 366 566 348" fill="none" stroke="#0B0D14" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="465" cy="248" r="14" fill="#000000"/>
+    <text x="540" y="496" text-anchor="middle" fill="#F8F9FA" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" letter-spacing="4">CASE 01 // KALA TEEKA</text>
+  </g>
+  <!-- Panel 2: Drishti Bommai -->
+  <g id="panel_drishti_bommai" transform="rotate(1.1 540 780)">
+    <rect x="65" y="570" width="950" height="415" rx="14" fill="#141924" stroke="#E63946" stroke-width="4" filter="url(#paperGrain)"/>
+    <rect x="85" y="546" width="110" height="34" transform="rotate(-14 140 563)" fill="#D9C5A0" opacity="0.45"/>
+    <rect x="885" y="548" width="110" height="34" transform="rotate(18 940 565)" fill="#D9C5A0" opacity="0.45"/>
+    <path d="M405 760 Q405 615 540 615 Q675 615 675 760 Q675 885 540 895 Q405 885 405 760 Z" fill="#1F2433" stroke="#0B0D14" stroke-width="7"/>
+    <path d="M435 668 Q540 622 645 668" fill="none" stroke="#F4C430" stroke-width="10"/>
+    <circle cx="482" cy="730" r="32" fill="#F8F9FA" stroke="#E63946" stroke-width="7"/>
+    <circle cx="598" cy="730" r="32" fill="#F8F9FA" stroke="#E63946" stroke-width="7"/>
+    <circle cx="482" cy="730" r="12" fill="#0B0D14"/><circle cx="598" cy="730" r="12" fill="#0B0D14"/>
+    <path d="M460 815 Q540 860 620 815 Z" fill="#E63946" stroke="#0B0D14" stroke-width="5"/>
+    <polygon points="472,817 488,846 504,817" fill="#F8F9FA"/><polygon points="576,817 592,846 608,817" fill="#F8F9FA"/>
+    <text x="540" y="952" text-anchor="middle" fill="#F4C430" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" letter-spacing="4">CASE 02 // DRISHTI BOMMAI</text>
+  </g>
+  <!-- Panel 3: Rusty Truck Tailboard -->
+  <g id="panel_truck" transform="rotate(-0.8 540 1235)">
+    <rect x="65" y="1025" width="950" height="415" rx="14" fill="#141924" stroke="#F4C430" stroke-width="4" filter="url(#paperGrain)"/>
+    <rect x="885" y="1002" width="110" height="34" transform="rotate(15 940 1019)" fill="#D9C5A0" opacity="0.45"/>
+    <rect x="230" y="1062" width="620" height="295" rx="14" fill="#2A1A1F" stroke="#F4C430" stroke-width="7"/>
+    <rect x="265" y="1092" width="550" height="150" rx="8" fill="#121622" stroke="#E63946" stroke-width="4"/>
+    <text x="540" y="1156" text-anchor="middle" fill="#F4C430" font-family="Segoe UI, sans-serif" font-size="36" font-weight="900">BURI NAZAR WALE</text>
+    <text x="540" y="1208" text-anchor="middle" fill="#E63946" font-family="Segoe UI, sans-serif" font-size="40" font-weight="900">TERA MUH KALA</text>
+    <rect x="265" y="1282" width="80" height="36" rx="6" fill="#E63946"/><rect x="735" y="1282" width="80" height="36" rx="6" fill="#E63946"/>
+    <rect x="250" y="1358" width="85" height="62" rx="10" fill="#06070B"/><rect x="745" y="1358" width="85" height="62" rx="10" fill="#06070B"/>
+  </g>
+  <rect x="0" y="1420" width="1080" height="500" fill="url(#bottomScrim)"/>
+</svg>

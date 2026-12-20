@@ -1,179 +1,226 @@
 #!/usr/bin/env python3
-"""Original 3-act 1990s sci-fi noir OVA instrumental score synthesizer.
+"""Multi-track MIDI + FluidSynth + FFmpeg tape-warmth orchestral score engine.
 
-Generates a 100% original, royalty-free 48 kHz stereo WAV track using NumPy & SciPy:
-- Act I  (0% - 33%): Lonely atmospheric synth pad, distant rain ambience, sparse melancholic piano.
-- Act II (33% - 68%): Subtle tension, pulsing low-frequency sub-bass, radio static texture, rising strings.
-- Act III(68% - 100%): Emotional piano melody, warm sustained strings, restrained climax, gradual fade.
+Composes dynamic emotional cues (no repetitive loops) driven by storyboard timestamps:
+- melancholy_sparse: Deep cello drone + sparse slow minor piano phrases (2-4s space).
+- silence_drop: Rapid -24 dB dip into near-silence before a twist/reveal.
+- dread_tension: Low sub-bass pulse + dissonant sustained strings + muted metallic hits.
+- tender_farewell: High-register solo piano + warm soft string swell -> natural silence.
 """
 
 from __future__ import annotations
 
 import argparse
-import wave
+import shutil
+import subprocess
 from pathlib import Path
+from typing import Any
 
-import numpy as np
-from scipy.signal import butter, lfilter
+from midiutil import MIDIFile
 
 
+DEFAULT_FLUIDSYNTH_BIN = r"d:\proj\Video Gen\tools\fluidsynth\fluidsynth-v2.6.4-win10-x64-cpp11\bin\fluidsynth.exe"
+DEFAULT_SOUNDFONT = r"d:\proj\Video Gen\tools\soundfonts\GeneralUser_GS.sf2"
 SAMPLE_RATE = 48000
+TEMPO_BPM = 60  # 1 beat == 1.0 second for exact timestamp alignment
 
 
-def midi_to_hz(midi: int) -> float:
-    return 440.0 * (2.0 ** ((midi - 69) / 12.0))
+def _add_melancholy_sparse(midi: MIDIFile, t0: float, t1: float) -> None:
+    """Deep cello drone + sparse slow D-minor piano chords with 2-4s breathing space."""
+    dur = t1 - t0
+    if dur <= 0.5:
+        return
+    # Track 1: Deep Cello drone (D2 / A2)
+    midi.addNote(1, 1, 38, t0, max(1.0, dur - 0.3), 56)
+    if dur > 4.0:
+        midi.addNote(1, 1, 45, t0 + dur * 0.45, max(1.0, dur * 0.50), 48)
+
+    # Track 0: Sparse felt piano phrases separated by 2.8-3.5s
+    phrases = [
+        (0.4, [62, 69, 74], 54, 2.4),     # Dm
+        (3.6, [65, 69, 72], 48, 2.2),     # Fmaj
+        (7.0, [58, 65, 74], 50, 2.6),     # Bbmaj7
+        (10.6, [57, 64, 72], 46, 2.8),    # Am
+    ]
+    for offset, notes, vel, ndur in phrases:
+        nt = t0 + offset
+        if nt + 0.5 < t1:
+            for i, p in enumerate(notes):
+                midi.addNote(0, 0, p, nt + i * 0.14, min(ndur, t1 - nt), vel - i * 4)
 
 
-def lowpass(sig: np.ndarray, cutoff_hz: float, sr: int = SAMPLE_RATE, order: int = 2) -> np.ndarray:
-    b, a = butter(order, min(0.95, cutoff_hz / (0.5 * sr)), btype="low")
-    return lfilter(b, a, sig)
+def _add_dread_tension(midi: MIDIFile, t0: float, t1: float, action_punch: bool = False) -> None:
+    """Low sub-bass pulse + dissonant strings + Taiko drums (GM 116) & brass accents on action cues."""
+    dur = t1 - t0
+    if dur <= 0.5:
+        return
+    # Track 2: Dissonant sustained/staccato strings (D4 + Eb4 + A4)
+    for p in (62, 63, 69):
+        midi.addNote(2, 2, p, t0 + 0.05, max(0.8, dur - 0.25), 96 if action_punch else 68)
+
+    # Track 1: Low cello/contrabass staccato pulses
+    step = 0.50 if action_punch else 1.40
+    cur = t0 + 0.1
+    while cur + 0.35 < t1:
+        midi.addNote(1, 1, 38, cur, 0.35 if action_punch else 1.0, 112 if action_punch else 78)
+        cur += step
+
+    # Track 3: Taiko drums (GM 116) + Brass accents (GM 61)
+    if action_punch:
+        cur = t0
+        while cur + 0.4 < t1:
+            midi.addNote(3, 3, 43, cur, 0.45, 118)
+            if cur + 0.75 < t1:
+                midi.addNote(3, 3, 43, cur + 0.75, 0.35, 108)
+            midi.addNote(4, 4, 50, cur, 0.9, 110)
+            cur += 1.5
+    else:
+        cur = t0 + 0.8
+        while cur + 0.5 < t1:
+            midi.addNote(3, 3, 43, cur, 0.8, 86)
+            cur += 2.4
 
 
-def bandpass(sig: np.ndarray, low_hz: float, high_hz: float, sr: int = SAMPLE_RATE, order: int = 2) -> np.ndarray:
-    b, a = butter(order, [low_hz / (0.5 * sr), min(0.95, high_hz / (0.5 * sr))], btype="band")
-    return lfilter(b, a, sig)
+def _add_tender_farewell(midi: MIDIFile, t0: float, t1: float) -> None:
+    """Strip low-end tension; delicate high-register solo piano + warm string swell."""
+    dur = t1 - t0
+    if dur <= 0.5:
+        return
+    # Track 2: Warm high string swell (F4, A4, C5, E5)
+    for p in (65, 69, 72, 76):
+        midi.addNote(2, 2, p, t0 + 0.3, max(1.0, dur - 0.8), 46)
+
+    # Track 0: Delicate high-register solo piano melody decaying cleanly
+    melody = [
+        (0.2, 81, 56, 1.8),   # A5
+        (1.4, 79, 50, 1.6),   # G5
+        (2.5, 77, 54, 2.0),   # F5
+        (3.9, 76, 46, 2.2),   # E5
+        (5.4, 74, 48, 2.8),   # D5
+    ]
+    for offset, pitch, vel, ndur in melody:
+        nt = t0 + offset
+        if nt + 0.4 < t1:
+            midi.addNote(0, 0, pitch, nt, min(ndur, t1 - nt), vel)
 
 
-def synth_piano_note(freq: float, dur: float, sr: int = SAMPLE_RATE, velocity: float = 0.7) -> np.ndarray:
-    """Warm electric/acoustic hybrid 1990s anime piano tone."""
-    n = int(dur * sr)
-    t = np.linspace(0.0, dur, n, endpoint=False)
-    env = np.minimum(1.0, t / 0.012) * np.exp(-t * 2.1)
-    # Fundamental + soft 2nd/3rd harmonics with slight FM warmth
-    mod = 0.35 * np.exp(-t * 6.0) * np.sin(2 * np.pi * freq * 2.0 * t)
-    tone = (
-        0.65 * np.sin(2 * np.pi * freq * t + mod)
-        + 0.25 * np.sin(2 * np.pi * freq * 2.0 * t) * np.exp(-t * 3.0)
-        + 0.10 * np.sin(2 * np.pi * freq * 3.0 * t) * np.exp(-t * 5.0)
-    )
-    return velocity * env * tone
-
-
-def synth_pad_chord(freqs: list[float], dur: float, sr: int = SAMPLE_RATE, brightness: float = 900.0) -> np.ndarray:
-    """Stereo detuned analog synth pad / string ensemble."""
-    n = int(dur * sr)
-    t = np.linspace(0.0, dur, n, endpoint=False)
-    attack = min(1.2, dur * 0.28)
-    release = min(1.4, dur * 0.30)
-    env = np.minimum(1.0, t / max(0.05, attack)) * np.minimum(1.0, (dur - t) / max(0.05, release))
-    left = np.zeros(n, dtype=np.float64)
-    right = np.zeros(n, dtype=np.float64)
-    for idx, f in enumerate(freqs):
-        detune = 0.0035 * (1 if idx % 2 == 0 else -1)
-        s1 = np.sin(2 * np.pi * f * (1.0 - detune) * t) + 0.35 * np.sin(2 * np.pi * 2 * f * (1.0 - detune) * t)
-        s2 = np.sin(2 * np.pi * f * (1.0 + detune) * t) + 0.35 * np.sin(2 * np.pi * 2 * f * (1.0 + detune) * t)
-        left += 0.6 * s1 + 0.4 * s2
-        right += 0.4 * s1 + 0.6 * s2
-    left = lowpass(left / max(1, len(freqs)), brightness, sr) * env
-    right = lowpass(right / max(1, len(freqs)), brightness, sr) * env
-    return np.stack([left, right], axis=1)
-
-
-def apply_stereo_reverb(stereo: np.ndarray, sr: int = SAMPLE_RATE, wet: float = 0.28) -> np.ndarray:
-    """Lightweight multi-tap Schroeder-style stereo delay/reverb."""
-    out = stereo.copy()
-    taps_ms = [(37, 0.35), (59, 0.28), (89, 0.22), (131, 0.16)]
-    for ms, gain in taps_ms:
-        d = int(ms * sr / 1000)
-        if d < len(stereo):
-            delayed = np.zeros_like(stereo)
-            delayed[d:, 0] = stereo[:-d, 1] * gain
-            delayed[d:, 1] = stereo[:-d, 0] * gain
-            out += wet * delayed
-    return out
+def extract_silence_windows(cues: list[dict[str, Any]], duration_sec: float) -> list[tuple[float, float]]:
+    """Compute (start, end) silence_drop windows from storyboard mood cues."""
+    import re
+    windows: list[tuple[float, float]] = []
+    for cue in cues:
+        s = float(cue["start"])
+        e = min(duration_sec, float(cue["end"]))
+        mood = str(cue.get("mood", "")).lower()
+        if "silence_drop" in mood:
+            m = re.search(r"(\d+)ms", mood)
+            drop_at = s + (int(m.group(1)) / 1000.0 if m else 0.0)
+            if drop_at < e:
+                windows.append((drop_at, e))
+    return windows
 
 
 def generate_score(
     duration_sec: float,
     output_wav: Path,
+    cues: list[dict[str, Any]] | None = None,
+    fluidsynth_bin: str = DEFAULT_FLUIDSYNTH_BIN,
+    soundfont: str = DEFAULT_SOUNDFONT,
     act1_gain: float = 0.85,
     act2_gain: float = 0.95,
     act3_gain: float = 1.00,
-    seed: int = 1996,
 ) -> Path:
-    """Synthesize a continuous 3-act 1990s sci-fi noir OVA score at 48 kHz stereo."""
-    rng = np.random.default_rng(seed)
-    n_samples = int(max(3.0, duration_sec) * SAMPLE_RATE)
-    t_all = np.linspace(0.0, duration_sec, n_samples, endpoint=False)
-    mix = np.zeros((n_samples, 2), dtype=np.float64)
+    """Compose timestamped MIDI cues, render via FluidSynth, and apply 1990s OVA tape warmth."""
+    if not shutil.which(fluidsynth_bin) and not Path(fluidsynth_bin).exists():
+        raise FileNotFoundError(f"FluidSynth not found at {fluidsynth_bin}")
+    if not Path(soundfont).exists():
+        raise FileNotFoundError(f"SoundFont not found at {soundfont}")
 
-    t_act1_end = duration_sec * 0.33
-    t_act2_end = duration_sec * 0.68
+    if not cues:
+        t1 = duration_sec * 0.34
+        t2 = duration_sec * 0.68
+        cues = [
+            {"start": 0.0, "end": t1, "mood": "melancholy_sparse"},
+            {"start": t1, "end": t2, "mood": "dread_tension"},
+            {"start": t2, "end": duration_sec, "mood": "tender_farewell"},
+        ]
 
-    # 1. Lonely rain / analog room air bed across full film
-    noise_l = lowpass(rng.normal(0.0, 1.0, n_samples), 1400.0)
-    noise_r = lowpass(rng.normal(0.0, 1.0, n_samples), 1400.0)
-    mix[:, 0] += 0.028 * noise_l
-    mix[:, 1] += 0.028 * noise_r
+    midi = MIDIFile(5)
+    for trk, name, prog in [
+        (0, "FeltPiano", 0),       # Acoustic Grand Piano
+        (1, "CelloDrone", 42),     # Cello
+        (2, "WarmStrings", 49),    # String Ensemble 2 (Slow)
+        (3, "TaikoDrums", 116),    # Taiko Drum
+        (4, "BrassSection", 61),   # Brass Section
+    ]:
+        midi.addTrackName(trk, 0, name)
+        midi.addTempo(trk, 0, TEMPO_BPM)
+        midi.addProgramChange(trk, trk, 0, prog)
 
-    # 2. Pad / String progression across the 3 acts (D minor -> Bbmaj7 -> Gm7 -> A7sus4 -> Dm9)
-    chords = [
-        (0.0, t_act1_end, [50, 57, 62, 65], 650.0, act1_gain * 0.30),
-        (t_act1_end * 0.9, t_act2_end, [46, 53, 58, 62], 1050.0, act2_gain * 0.34),
-        (t_act2_end * 0.92, duration_sec, [50, 57, 60, 64, 65], 1450.0, act3_gain * 0.38),
-    ]
-    for start_s, end_s, midi_notes, bright, gain in chords:
-        i0 = max(0, int(start_s * SAMPLE_RATE))
-        i1 = min(n_samples, int(end_s * SAMPLE_RATE))
-        if i1 - i0 > SAMPLE_RATE // 2:
-            pad = synth_pad_chord([midi_to_hz(m) for m in midi_notes], (i1 - i0) / SAMPLE_RATE, brightness=bright)
-            mix[i0:i1] += gain * pad[: i1 - i0]
+    silence_drops = extract_silence_windows(cues, duration_sec)
+    for cue in cues:
+        s = float(cue["start"])
+        e = min(duration_sec, float(cue["end"]))
+        mood = str(cue.get("mood", "melancholy_sparse")).lower()
+        if "silence_drop" in mood:
+            drop_at = s + 2.3 if "2300ms" in mood else s
+            if drop_at > s:
+                _add_melancholy_sparse(midi, s, min(e, drop_at))
+        elif any(k in mood for k in ("taiko", "combat", "dissonant")):
+            _add_dread_tension(midi, s, e, action_punch=True)
+        elif "dread" in mood:
+            _add_dread_tension(midi, s, e, action_punch=False)
+        elif any(k in mood for k in ("tender", "piano_decay", "high_harmonic")):
+            _add_tender_farewell(midi, s, e)
+        else:
+            _add_melancholy_sparse(midi, s, e)
 
-    # 3. Act II pulsing sub-bass & radio static texture
-    act2_mask = np.clip((t_all - t_act1_end) / 0.8, 0.0, 1.0) * np.clip((t_act2_end + 1.0 - t_all) / 1.0, 0.0, 1.0)
-    pulse = 0.5 + 0.5 * np.sin(2 * np.pi * 1.25 * t_all)
-    sub_bass = np.sin(2 * np.pi * midi_to_hz(38) * t_all) * pulse * act2_mask * act2_gain * 0.16
-    radio_tex = bandpass(rng.normal(0.0, 1.0, n_samples), 1800.0, 4200.0) * (0.3 + 0.7 * pulse) * act2_mask * 0.022
-    mix[:, 0] += sub_bass + radio_tex
-    mix[:, 1] += sub_bass - radio_tex * 0.6
-
-    # 4. Sparse melancholic piano (Act I) -> emotional melody (Act III)
-    # D minor motif: D5, A4, F5, E5, C5, D5
-    motif = [74, 69, 77, 76, 72, 74, 69, 65]
-    note_times = np.linspace(0.4, max(1.0, duration_sec - 1.8), max(4, int(duration_sec / 1.35)))
-    for idx, nt in enumerate(note_times):
-        note_midi = motif[idx % len(motif)]
-        in_act3 = nt >= t_act2_end * 0.92
-        vel = (0.34 * act3_gain) if in_act3 else (0.24 * act1_gain)
-        note_dur = 2.4 if in_act3 else 1.8
-        tone = synth_piano_note(midi_to_hz(note_midi), note_dur, velocity=vel)
-        i0 = int(nt * SAMPLE_RATE)
-        i1 = min(n_samples, i0 + len(tone))
-        if i1 > i0:
-            pan = 0.45 if idx % 2 == 0 else 0.55
-            mix[i0:i1, 0] += tone[: i1 - i0] * (1.0 - pan * 0.3)
-            mix[i0:i1, 1] += tone[: i1 - i0] * (0.7 + pan * 0.3)
-
-    # 5. Stereo reverb + smooth fade-in / fade-out + soft limiting
-    mix = apply_stereo_reverb(mix, wet=0.30)
-    fade_in = np.minimum(1.0, t_all / min(1.5, duration_sec * 0.15))
-    fade_out = np.minimum(1.0, (duration_sec - t_all) / min(2.2, duration_sec * 0.22))
-    mix *= (fade_in * fade_out)[:, None]
-
-    peak = float(np.max(np.abs(mix)))
-    if peak > 0.0:
-        mix = np.tanh(mix / max(1.0, peak * 1.05)) * 0.85
-
-    pcm16 = (np.clip(mix, -1.0, 1.0) * 32767.0).astype(np.int16)
     output_wav.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(output_wav), "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SAMPLE_RATE)
-        wf.writeframes(pcm16.tobytes())
+    mid_path = output_wav.with_suffix(".mid")
+    raw_fs_wav = output_wav.with_suffix(".fs_raw.wav")
+    with open(mid_path, "wb") as mf:
+        midi.writeFile(mf)
+
+    subprocess.run(
+        [fluidsynth_bin, "-ni", "-F", str(raw_fs_wav), "-r", str(SAMPLE_RATE), str(soundfont), str(mid_path)],
+        check=True, capture_output=True, text=True,
+    )
+
+    # FFmpeg 1990s OVA tape-warmth + reverb + silence_drop -24dB dips + fade-in/out
+    fade_out_dur = min(2.5, duration_sec * 0.20)
+    fade_out_st = max(0.0, duration_sec - fade_out_dur)
+    vf_parts = [
+        f"atrim=0:{duration_sec:.3f},asetpts=PTS-STARTPTS",
+        "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo",
+        "lowpass=f=9000",
+        "equalizer=f=160:width_type=o:width=1.2:g=1.5",
+        "acompressor=threshold=-16dB:ratio=3:attack=15:release=180",
+        "aecho=0.8:0.88:45|75|120:0.28|0.20|0.12",
+    ]
+    for ds, de in silence_drops:
+        # -16 dB = 0.158 linear gain during silence_drop window
+        vf_parts.append(f"volume=enable='between(t,{ds:.3f},{de:.3f})':volume=0.158")
+
+    vf_parts.append("afade=t=in:st=0:d=1.0")
+    vf_parts.append(f"afade=t=out:st={fade_out_st:.3f}:d={fade_out_dur:.3f}")
+    vf_parts.append("alimiter=limit=0.95")
+
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", str(raw_fs_wav), "-af", ",".join(vf_parts), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(output_wav)],
+        check=True, capture_output=True, text=True,
+    )
+    mid_path.unlink(missing_ok=True)
+    raw_fs_wav.unlink(missing_ok=True)
     return output_wav
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate a 3-act 1990s sci-fi noir OVA instrumental score (48kHz stereo WAV).")
-    parser.add_argument("--duration", type=float, default=15.0, help="Target score duration in seconds")
-    parser.add_argument("--out", type=Path, default=Path("studio/audio/score_noir.wav"), help="Output WAV path")
-    parser.add_argument("--act1-gain", type=float, default=0.85)
-    parser.add_argument("--act2-gain", type=float, default=0.95)
-    parser.add_argument("--act3-gain", type=float, default=1.00)
-    args = parser.parse_args()
-    out = generate_score(args.duration, args.out, args.act1_gain, args.act2_gain, args.act3_gain)
-    print(f"[bgm] Generated 48kHz stereo score at {out} ({args.duration:.2f}s)")
+    p = argparse.ArgumentParser(description="Render 1990s OVA orchestral score via MIDI + FluidSynth.")
+    p.add_argument("--duration", type=float, default=20.0)
+    p.add_argument("--out", type=Path, default=Path("studio/audio/score_orchestral.wav"))
+    args = p.parse_args()
+    out = generate_score(args.duration, args.out)
+    print(f"[bgm] Rendered FluidSynth orchestral score at {out} ({args.duration:.2f}s)")
     return 0
 
 

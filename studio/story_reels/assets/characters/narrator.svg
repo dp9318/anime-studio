@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 720" width="500" height="720">
+  <defs>
+    <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2536"/>
+      <stop offset="100%" stop-color="#0E121B"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D2946C"/>
+      <stop offset="100%" stop-color="#A86B49"/>
+    </linearGradient>
+  </defs>
+
+  <g id="narrator_rig">
+    <!-- Torso (with hoodie fold shadows & warm rim-light edge) -->
+    <g id="torso">
+      <path d="M120 430 Q250 385 380 430 L425 720 L75 720 Z" fill="url(#hoodieGrad)" stroke="#090B10" stroke-width="5"/>
+      <path d="M122 432 Q170 408 215 418" fill="none" stroke="#F4C430" stroke-width="3" opacity="0.32" stroke-linecap="round"/>
+      <path d="M165 510 Q188 605 175 710" fill="none" stroke="#080A0F" stroke-width="6" opacity="0.55" stroke-linecap="round"/>
+      <path d="M335 510 Q312 605 325 710" fill="none" stroke="#080A0F" stroke-width="6" opacity="0.55" stroke-linecap="round"/>
+      <path d="M180 422 Q250 475 320 422 Q290 448 250 452 Q210 448 180 422 Z" fill="#121622" stroke="#090B10" stroke-width="4"/>
+      <line x1="218" y1="450" x2="215" y2="545" stroke="#8D99AE" stroke-width="4" stroke-linecap="round"/>
+      <line x1="282" y1="450" x2="285" y2="545" stroke="#8D99AE" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Arms -->
+    <g id="arms">
+      <path d="M122 440 Q72 545 102 685 L155 685 Q138 565 162 478 Z" fill="#171C29" stroke="#090B10" stroke-width="5"/>
+      <path d="M378 440 Q428 545 398 685 L345 685 Q362 565 338 478 Z" fill="#171C29" stroke="#090B10" stroke-width="5"/>
+    </g>
+
+    <!-- Head -->
+    <g id="head">
+      <!-- Neck -->
+      <rect x="218" y="345" width="64" height="88" rx="18" fill="#A36645" stroke="#090B10" stroke-width="4"/>
+      <!-- Ears -->
+      <ellipse cx="145" cy="248" rx="18" ry="30" fill="#B57552" stroke="#090B10" stroke-width="4"/>
+      <ellipse cx="355" cy="248" rx="18" ry="30" fill="#B57552" stroke="#090B10" stroke-width="4"/>
+      <!-- Face -->
+      <path d="M150 180 Q150 92 250 92 Q350 92 350 180 L345 275 Q340 365 250 375 Q160 365 155 275 Z" fill="url(#skinGrad)" stroke="#090B10" stroke-width="5"/>
+      <!-- Hair -->
+      <path d="M140 208 Q128 115 198 72 Q252 46 312 74 Q372 108 360 208 Q340 148 308 142 Q272 132 248 158 Q220 132 184 146 Q155 158 140 208 Z" fill="#0E1118" stroke="#07090D" stroke-width="4"/>
+
+      <!-- Eyebrows -->
+      <g id="eyebrows">
+        <path id="brow_left" d="M178 192 Q204 182 228 192" fill="none" stroke="#0D1017" stroke-width="7" stroke-linecap="round"/>
+        <path id="brow_right" d="M272 192 Q296 182 322 192" fill="none" stroke="#0D1017" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <!-- Eyes -->
+      <g id="eyes">
+        <ellipse cx="204" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+        <ellipse cx="296" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+        <g id="pupils">
+          <circle cx="204" cy="228" r="10" fill="#0B0D14"/>
+          <circle cx="208" cy="224" r="3" fill="#F8F9FA"/>
+          <circle cx="296" cy="228" r="10" fill="#0B0D14"/>
+          <circle cx="300" cy="224" r="3" fill="#F8F9FA"/>
+        </g>
+      </g>
+
+      <!-- Nose -->
+      <path d="M250 232 L244 268 L258 272" fill="none" stroke="#8C5336" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Sweat drop (toggled in nervous_sweat / terror) -->
+      <g id="sweat_drop" opacity="0">
+        <path d="M328 175 Q342 200 328 214 Q314 200 328 175 Z" fill="#8ECAE6" stroke="#0B0D14" stroke-width="2"/>
+      </g>
+
+      <!-- Mouths -->
+      <g id="mouth_closed">
+        <path d="M226 312 Q250 318 274 312" fill="none" stroke="#0B0D14" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g id="mouth_mid" opacity="0">
+        <ellipse cx="250" cy="314" rx="20" ry="11" fill="#3B1219" stroke="#0B0D14" stroke-width="4"/>
+        <path d="M236 309 Q250 312 264 309" stroke="#F8F9FA" stroke-width="3" fill="none"/>
+      </g>
+      <g id="mouth_open" opacity="0">
+        <ellipse cx="250" cy="318" rx="24" ry="20" fill="#2A090F" stroke="#0B0D14" stroke-width="4"/>
+        <path d="M232 308 Q250 314 268 308" stroke="#F8F9FA" stroke-width="4" fill="none"/>
+        <ellipse cx="250" cy="329" rx="14" ry="6" fill="#E63946"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <radialGradient id="bulbGlow" cx="50%" cy="16%" r="55%">
+      <stop offset="0%" stop-color="#F4C430" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#1A2030" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#06080D" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="lampBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4C430" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F4C430" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#0A0D15"/>
+  <rect width="1080" height="1920" fill="url(#bulbGlow)"/>
+  <!-- Wall plaster cracks -->
+  <path d="M410 310 L432 365 L418 415 L445 470" fill="none" stroke="#05070B" stroke-width="3" opacity="0.65"/>
+  <path d="M980 620 L955 675 L970 725" fill="none" stroke="#05070B" stroke-width="3" opacity="0.6"/>
+  <!-- Rainy Window on left wall -->
+  <rect x="65" y="420" width="245" height="360" fill="#0B111E" stroke="#1E2638" stroke-width="10"/>
+  <line x1="188" y1="420" x2="188" y2="780" stroke="#1E2638" stroke-width="6"/>
+  <line x1="65" y1="600" x2="310" y2="600" stroke="#1E2638" stroke-width="6"/>
+  <g stroke="#8D99AE" stroke-width="2" opacity="0.32" stroke-linecap="round">
+    <line x1="95" y1="450" x2="80" y2="520"/><line x1="150" y1="480" x2="135" y2="555"/>
+    <line x1="230" y1="445" x2="215" y2="515"/><line x1="275" y1="520" x2="260" y2="590"/>
+    <line x1="115" y1="630" x2="100" y2="700"/><line x1="245" y1="650" x2="230" y2="725"/>
+  </g>
+  <!-- Bookshelf / framed poster -->
+  <rect x="375" y="485" width="175" height="225" fill="#0E121D" stroke="#22293A" stroke-width="5"/>
+  <rect x="395" y="505" width="135" height="185" fill="#141926"/>
+  <!-- Ticking Analog Wall Clock (hands animated by GSAP) -->
+  <g id="wall_clock" transform="translate(462, 340)">
+    <circle cx="0" cy="0" r="62" fill="#111622" stroke="#4A5568" stroke-width="6"/>
+    <circle cx="0" cy="0" r="4" fill="#F8F9FA"/>
+    <line id="clock_hour_hand" x1="0" y1="0" x2="26" y2="-15" stroke="#8D99AE" stroke-width="5" stroke-linecap="round"/>
+    <line id="clock_minute_hand" x1="0" y1="0" x2="-12" y2="-44" stroke="#E63946" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Overhead Bulb -->
+  <line x1="540" y1="0" x2="540" y2="210" stroke="#252B3B" stroke-width="6"/>
+  <circle id="room_bulb" cx="540" cy="232" r="28" fill="#F4C430" opacity="0.9"/>
+  <!-- Slightly ajar dark door behind narrator (door_leaf pivots on right edge) -->
+  <rect x="640" y="420" width="320" height="1040" fill="#020305" stroke="#1E2536" stroke-width="6"/>
+  <g id="door_leaf">
+    <rect x="730" y="420" width="230" height="1040" fill="#141925" stroke="#262F45" stroke-width="4"/>
+    <circle cx="760" cy="960" r="12" fill="#8D99AE"/>
+  </g>
+  <!-- Desk & Warm Lamp + Volumetric Dust Motes -->
+  <rect x="0" y="1280" width="380" height="640" fill="#0B0E17"/>
+  <path d="M80 1280 L110 1060 L225 1030" fill="none" stroke="#8D99AE" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="215,1010 278,1048 205,1080" fill="#2A334A"/>
+  <polygon points="240,1045 520,1360 175,1360" fill="url(#lampBeam)"/>
+  <g fill="#FFE8A3" opacity="0.45">
+    <circle cx="280" cy="1140" r="3"/><circle cx="330" cy="1210" r="2.5"/><circle cx="240" cy="1250" r="3"/>
+  </g>
+  <!-- Floor -->
+  <rect x="0" y="1460" width="1080" height="460" fill="#07090E"/>
+</svg>

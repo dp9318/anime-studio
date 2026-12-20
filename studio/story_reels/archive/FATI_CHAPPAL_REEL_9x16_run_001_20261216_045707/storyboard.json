@@ -1,0 +1,119 @@
+{
+  "title": "Fati Chappal",
+  "channel_handle": "",
+  "end_card_text": "CHAPPAL LATKANI THI...",
+  "end_card_black_hold_sec": 1.0,
+  "end_card_fade_sec": 0.4,
+  "end_card_hold_sec": 2.5,
+  "silence_before_lunge_sec": 0.65,
+  "beats": [
+    {
+      "id": "beat_01_hook",
+      "bg": "bg_twilight_house.svg",
+      "scene_type": "hook_chappal",
+      "expression": "calm_explain",
+      "spoken_text": "Crore-pati ghar ke bahar... ek *fati chappal* kyun latki hoti hai?",
+      "tts_hindi": "करोड़पति घर के बाहर... एक फटी चप्पल क्यों लटकी होती है?",
+      "voice_style": "hook_mystery",
+      "pre_pause_ms": 200,
+      "post_pause_ms": 600,
+      "mood": "melancholy_sparse",
+      "sfx_cues": [
+        { "sfx": "horror/deep_sub_hook_boom", "offset_ms": 50, "gain_db": -6 },
+        { "sfx": "horror/horror_drone", "offset_ms": 200, "gain_db": -16 }
+      ]
+    },
+    {
+      "id": "beat_02_montage",
+      "bg": "bg_montage_panels.svg",
+      "scene_type": "montage_panels",
+      "expression": "calm_explain",
+      "spoken_text": "Bachpan mein ~kala teeka~, dukaan pe ~nimbu mirchi~, aur truck ke peeche *Buri Nazar*...",
+      "tts_hindi": "बचपन में kaala teeka, दुकान पे नींबू मिर्ची, और ट्रक के पीछे बुरी नज़र...",
+      "voice_style": "narrative",
+      "pre_pause_ms": 150,
+      "post_pause_ms": 500,
+      "mood": "melancholy_sparse",
+      "sfx_cues": []
+    },
+    {
+      "id": "beat_03_decoy",
+      "bg": "bg_twilight_house.svg",
+      "scene_type": "visual_decoy",
+      "expression": "calm_explain",
+      "spoken_text": "Log kehte hain yeh ~andhvishwas~ hai, par iske peeche ek *psychological decoy* ka rule hai...",
+      "tts_hindi": "लोग कहते हैं ये अंधविश्वास है, पर इसके पीछे एक साइकोलॉजिकल डिकॉय का रूल है...",
+      "voice_style": "suspense_low",
+      "pre_pause_ms": 180,
+      "post_pause_ms": 500,
+      "mood": "melancholy_sparse",
+      "sfx_cues": [
+        { "sfx": "horror/horror_drone", "offset_ms": 0, "gain_db": -16 }
+      ]
+    },
+    {
+      "id": "beat_04_passerby",
+      "bg": "bg_threshold_gate.svg",
+      "scene_type": "envy_passerby",
+      "expression": "calm_explain",
+      "spoken_text": "Jab kisi ki *buri nazar* padti hai, toh uska focus pehle ajeeb si *chappal* par ruk jaata hai...",
+      "tts_hindi": "जब किसी की बुरी नज़र पड़ती है, तो उसका ध्यान पहले अजीब सी चप्पल पर रुक जाता है...",
+      "voice_style": "suspense_low",
+      "pre_pause_ms": 180,
+      "post_pause_ms": 550,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "horror/deep_sub_hook_boom", "offset_ms": 700, "gain_db": -10 }
+      ]
+    },
+    {
+      "id": "beat_05_alakshmi",
+      "bg": "bg_threshold_gate.svg",
+      "scene_type": "alakshmi_threshold",
+      "expression": "nervous_sweat",
+      "spoken_text": "Purani manyata kehti hai, *Alakshmi* aur buri shaktiyaan ghar ki ~chaukhat~ par hi ruk jaati hain...",
+      "tts_hindi": "पुरानी मान्यता कहती है, अलक्ष्मी और बुरी शक्तियाँ घर की चौखट पर ही रुक जाती हैं...",
+      "voice_style": "suspense_low",
+      "pre_pause_ms": 180,
+      "post_pause_ms": 650,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "horror/door_creak", "offset_ms": 900, "gain_db": -8 }
+      ]
+    },
+    {
+      "id": "beat_06_narrator_rule",
+      "bg": "bg_narrator_room.svg",
+      "scene_type": "narrator_smirk",
+      "expression": "smirk_skeptical",
+      "spoken_text": "Par maine bhi yahi socha tha, bas ek ~kahani~ hai... toh maine *chappal hata di*.",
+      "tts_hindi": "पर मैंने भी यही सोचा था, बस एक कहानी है... तो मैंने चप्पल हटा दी।",
+      "voice_style": "smirk_casual",
+      "pre_pause_ms": 180,
+      "post_pause_ms": 700,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "horror/footsteps", "offset_ms": 2200, "gain_db": -5 }
+      ]
+    },
+    {
+      "id": "beat_07_terror_lunge",
+      "bg": "bg_narrator_room.svg",
+      "scene_type": "terror_jumpscare",
+      "expression": "nervous_to_terror",
+      "spoken_text": "Ab raat ke teen baje hain, *batti jhilmila rahi hai*... aur dekho, yahan sab bilkul theek—",
+      "tts_hindi": "अब रात के तीन बजे हैं... बत्ती झिलमिला रही है... और देखो, यहाँ सब बिल्कुल ठीक",
+      "voice_style": "horror_whisper_cut",
+      "cut_mid_sentence": true,
+      "pre_pause_ms": 220,
+      "post_pause_ms": 0,
+      "mood": "silence_drop",
+      "sfx_cues": [
+        { "sfx": "horror/bulb_flicker", "offset_ms": 1350, "gain_db": -12 },
+        { "sfx": "horror/bulb_flicker", "offset_ms": 2250, "gain_db": -12 },
+        { "sfx": "horror/footsteps", "offset_ms": 1800, "gain_db": -8 },
+        { "sfx": "horror/door_creak", "offset_ms": 2900, "gain_db": -17 }
+      ]
+    }
+  ]
+}

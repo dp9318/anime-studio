@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 720" width="500" height="720">
+  <defs>
+    <filter id="crimsonEyeGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="shadow_entity_rig">
+    <!-- Wispy smoke tendrils -->
+    <g id="smoke_tendrils" opacity="0.85">
+      <path d="M125 690 Q70 550 110 420 Q85 300 135 200" fill="none" stroke="#080A0F" stroke-width="22" stroke-linecap="round"/>
+      <path d="M375 690 Q430 550 390 420 Q415 300 365 200" fill="none" stroke="#080A0F" stroke-width="22" stroke-linecap="round"/>
+      <path d="M160 120 Q180 40 230 20" fill="none" stroke="#0B0D14" stroke-width="14" stroke-linecap="round"/>
+      <path d="M340 120 Q320 40 270 20" fill="none" stroke="#0B0D14" stroke-width="14" stroke-linecap="round"/>
+    </g>
+
+    <!-- Torso -->
+    <g id="torso">
+      <path d="M135 320 Q250 280 365 320 L405 720 L95 720 Z" fill="#030406"/>
+    </g>
+
+    <!-- Arms -->
+    <g id="arms">
+      <path d="M138 340 Q72 470 92 630 L122 615 Q115 495 160 390 Z" fill="#030406"/>
+      <path d="M362 340 Q428 470 408 630 L378 615 Q385 495 340 390 Z" fill="#030406"/>
+    </g>
+
+    <!-- Head -->
+    <g id="head">
+      <path d="M162 195 Q162 88 250 88 Q338 88 338 195 Q332 300 250 315 Q168 300 162 195 Z" fill="#030406"/>
+      <g id="eyebrows"/>
+      <!-- Glowing white/red eyes -->
+      <g id="eyes" filter="url(#crimsonEyeGlow)">
+        <ellipse cx="210" cy="195" rx="18" ry="8" fill="#E63946"/>
+        <ellipse cx="290" cy="195" rx="18" ry="8" fill="#E63946"/>
+        <g id="pupils">
+          <circle cx="210" cy="195" r="4" fill="#F8F9FA"/>
+          <circle cx="290" cy="195" r="4" fill="#F8F9FA"/>
+        </g>
+      </g>
+      <g id="mouth_closed"/>
+      <g id="mouth_mid" opacity="0"/>
+      <g id="mouth_open" opacity="0">
+        <path d="M210 255 Q250 285 290 255 Q250 270 210 255 Z" fill="#E63946"/>
+      </g>
+    </g>
+
+    <!-- Separate close-up jumpscare layer (eerie hollow sockets, jagged shadowed grin, dark reaching claws) -->
+    <g id="lunge_face_claws" opacity="0">
+      <defs>
+        <radialGradient id="eerieVoid" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stop-color="#020305" stop-opacity="0.97"/>
+          <stop offset="100%" stop-color="#020305" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="250" cy="340" rx="235" ry="290" fill="url(#eerieVoid)"/>
+      <!-- Hollow dark eye sockets + tiny glowing red pinpoint pupils -->
+      <ellipse cx="172" cy="235" rx="46" ry="34" fill="#010102" stroke="#181C28" stroke-width="3"/>
+      <ellipse cx="328" cy="235" rx="46" ry="34" fill="#010102" stroke="#181C28" stroke-width="3"/>
+      <g filter="url(#crimsonEyeGlow)">
+        <circle cx="172" cy="235" r="7" fill="#E63946"/>
+        <circle cx="172" cy="235" r="2.5" fill="#F8F9FA"/>
+        <circle cx="328" cy="235" r="7" fill="#E63946"/>
+        <circle cx="328" cy="235" r="2.5" fill="#F8F9FA"/>
+      </g>
+      <!-- Jagged shadowed grin with asymmetric teeth silhouettes -->
+      <path d="M130 355 Q250 435 370 355 Q250 385 130 355 Z" fill="#000000" stroke="#2B090F" stroke-width="3"/>
+      <polygon points="155,368 168,392 180,372" fill="#8D99AE" opacity="0.65"/>
+      <polygon points="195,375 208,402 222,378" fill="#8D99AE" opacity="0.72"/>
+      <polygon points="242,380 250,408 260,380" fill="#8D99AE" opacity="0.75"/>
+      <polygon points="282,378 294,402 306,375" fill="#8D99AE" opacity="0.70"/>
+      <polygon points="322,372 334,392 346,368" fill="#8D99AE" opacity="0.65"/>
+      <!-- Dark silhouettes of reaching claws -->
+      <path d="M35 720 L78 465 L98 445 L108 720 M112 720 L142 435 L162 418 L174 720 M326 720 L338 418 L358 435 L388 720 M392 720 L402 445 L422 465 L465 720" fill="#040508" stroke="#1E080D" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

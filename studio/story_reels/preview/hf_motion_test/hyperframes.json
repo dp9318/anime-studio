@@ -1,9 +1,7 @@
 {
   "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
   "fps": 24,
-  "width": 1536,
-  "height": 864,
-  "media": {
-    "autoProxy": true
-  }
+  "width": 1080,
+  "height": 1920,
+  "media": { "autoProxy": true }
 }

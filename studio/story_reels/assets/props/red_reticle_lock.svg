@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="reticle_lock" stroke="#E63946" fill="none">
+    <circle cx="120" cy="120" r="88" stroke-width="4" stroke-dasharray="26 14"/>
+    <circle cx="120" cy="120" r="52" stroke-width="3"/>
+    <circle cx="120" cy="120" r="8" fill="#E63946"/>
+    <line x1="120" y1="8" x2="120" y2="52" stroke-width="4"/>
+    <line x1="120" y1="188" x2="120" y2="232" stroke-width="4"/>
+    <line x1="8" y1="120" x2="52" y2="120" stroke-width="4"/>
+    <line x1="188" y1="120" x2="232" y2="120" stroke-width="4"/>
+  </g>
+</svg>

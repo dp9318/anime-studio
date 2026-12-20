@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 720" width="500" height="720">
+  <defs>
+    <linearGradient id="halfShadowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050609"/>
+      <stop offset="52%" stop-color="#0B0D14"/>
+      <stop offset="100%" stop-color="#272F42"/>
+    </linearGradient>
+    <filter id="envyGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="envious_passerby_rig">
+    <!-- Attachable concentric envy-wave rings -->
+    <g id="envy_rings" opacity="0.85">
+      <circle cx="290" cy="230" r="55" fill="none" stroke="#C8FF29" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.7"/>
+      <circle cx="290" cy="230" r="95" fill="none" stroke="#F4C430" stroke-width="2" stroke-dasharray="14 8" opacity="0.5"/>
+      <circle cx="290" cy="230" r="138" fill="none" stroke="#C8FF29" stroke-width="1.5" stroke-dasharray="18 10" opacity="0.35"/>
+    </g>
+
+    <!-- Torso -->
+    <g id="torso">
+      <path d="M105 425 Q250 385 395 425 L435 720 L65 720 Z" fill="url(#halfShadowGrad)" stroke="#050609" stroke-width="5"/>
+      <path d="M175 415 L250 475 L325 415" fill="none" stroke="#161B26" stroke-width="6"/>
+    </g>
+
+    <!-- Arms -->
+    <g id="arms">
+      <path d="M105 435 Q65 555 90 695 L145 695 L145 480 Z" fill="#090B10"/>
+      <path d="M395 435 Q435 555 410 695 L355 695 L355 480 Z" fill="#1C2230"/>
+    </g>
+
+    <!-- Head -->
+    <g id="head">
+      <rect x="215" y="345" width="70" height="82" rx="16" fill="#0B0D14"/>
+      <path d="M148 182 Q148 90 250 90 Q352 90 352 182 L346 280 Q340 368 250 376 Q160 368 154 280 Z" fill="url(#halfShadowGrad)" stroke="#050609" stroke-width="5"/>
+      <!-- Silhouette hair -->
+      <path d="M145 190 Q145 78 250 72 Q355 78 355 190 Q315 130 250 135 Q185 130 145 190 Z" fill="#050609"/>
+
+      <!-- Eyebrows -->
+      <g id="eyebrows">
+        <path d="M174 198 L228 212" stroke="#050609" stroke-width="8" stroke-linecap="round"/>
+        <path d="M272 212 L326 198" stroke="#161B26" stroke-width="8" stroke-linecap="round"/>
+      </g>
+
+      <!-- Glowing yellow-green eyes -->
+      <g id="eyes" filter="url(#envyGlow)">
+        <path d="M178 228 Q204 214 228 228 Q204 242 178 228 Z" fill="#D4FF33"/>
+        <path d="M272 228 Q296 214 322 228 Q296 242 272 228 Z" fill="#D4FF33"/>
+        <g id="pupils">
+          <circle cx="204" cy="228" r="5" fill="#0B0D14"/>
+          <circle cx="296" cy="228" r="5" fill="#0B0D14"/>
+        </g>
+      </g>
+
+      <!-- Mouths -->
+      <g id="mouth_closed">
+        <path d="M218 318 Q252 312 288 322" fill="none" stroke="#8D99AE" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      </g>
+      <g id="mouth_mid" opacity="0">
+        <path d="M220 318 Q252 328 286 318 Q252 308 220 318 Z" fill="#050609" stroke="#8D99AE" stroke-width="2"/>
+      </g>
+      <g id="mouth_open" opacity="0">
+        <ellipse cx="252" cy="320" rx="26" ry="14" fill="#050609" stroke="#F4C430" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

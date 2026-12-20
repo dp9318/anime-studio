@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Story Reels — Brand & Motion Approval Gate</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --midnight: #0B0D14;
+      --slate: #161B26;
+      --crimson: #E63946;
+      --amber: #F4C430;
+      --mist: #8D99AE;
+      --white: #F8F9FA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--midnight);
+      color: var(--white);
+      font-family: "Montserrat", "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      background: var(--slate);
+      border-bottom: 1px solid #262e42;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header h1 { font-size: 18px; letter-spacing: 1px; }
+    header span { color: var(--crimson); }
+    .tabs { display: flex; gap: 10px; }
+    .tab-btn {
+      background: #1e2536;
+      color: var(--mist);
+      border: 1px solid #2d374f;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .tab-btn.active { background: var(--crimson); color: var(--white); border-color: var(--crimson); }
+    main { padding: 28px; max-width: 1320px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Brand Board */
+    .brand-grid { display: grid; grid-template-columns: 1.2fr 360px; gap: 32px; align-items: start; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .swatch { background: var(--slate); border-radius: 10px; padding: 12px; border: 1px solid #262e42; }
+    .swatch-box { height: 56px; border-radius: 6px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.1); }
+    .swatch-name { font-weight: 700; font-size: 13px; }
+    .swatch-hex { color: var(--mist); font-size: 12px; font-family: monospace; }
+    .specimen { background: var(--slate); padding: 20px; border-radius: 10px; border: 1px solid #262e42; }
+    .specimen h3 { color: var(--amber); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
+
+    /* 9:16 Stage */
+    .stage-9x16 {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      background: var(--midnight);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #2d374f;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .watermark {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--white);
+      opacity: 0.32;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+    }
+    .caption-box {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 274px;
+      max-width: 76%;
+      bottom: 14%;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--white);
+      -webkit-text-stroke: 0.6px #000;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 2px #000;
+      z-index: 25;
+    }
+    .hl-red { color: var(--crimson); }
+    .hl-amber { color: var(--amber); }
+    .ig-safe-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      display: none;
+    }
+    .ig-safe-overlay.visible { display: block; }
+    .ig-right-rail {
+      position: absolute;
+      right: 8px;
+      bottom: 90px;
+      width: 44px;
+      height: 220px;
+      border: 2px dashed var(--crimson);
+      background: rgba(230, 57, 70, 0.14);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+    .ig-bottom-ui {
+      position: absolute;
+      left: 8px;
+      right: 60px;
+      bottom: 8px;
+      height: 74px;
+      border: 2px dashed var(--amber);
+      background: rgba(244, 196, 48, 0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    /* Characters & Gallery */
+    .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--slate); border: 1px solid #262e42; border-radius: 12px; padding: 16px; }
+    .card h3 { margin-bottom: 10px; font-size: 15px; }
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .btn {
+      background: #222a3d;
+      color: var(--white);
+      border: 1px solid #35415e;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #2e3952; }
+    .btn.primary { background: var(--crimson); border-color: var(--crimson); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .bg-thumb { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 10px; border: 1px solid #2d374f; background: #07090d; }
+    .prop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .prop-thumb { width: 100%; height: 220px; object-fit: contain; background: #0B0D14; border-radius: 10px; border: 1px solid #2d374f; padding: 10px; }
+
+    /* Sandbox */
+    .sandbox-layout { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
+    .sandbox-controls { display: flex; flex-direction: column; gap: 12px; }
+    .vignette-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 20;
+      background: radial-gradient(circle, transparent 46%, rgba(0,0,0,0.78) 100%);
+    }
+    .strobe-layer { position: absolute; inset: 0; pointer-events: none; z-index: 28; opacity: 0; }
+    .endcard-layer {
+      position: absolute; inset: 0; background: #000; z-index: 29; opacity: 0; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 28px;
+      color: var(--crimson); font-size: 28px; font-weight: 900; letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DARK FOLKLORE <span>2D STORY REELS</span> — APPROVAL GATE</h1>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('brand', this)">1. Brand Board</button>
+      <button class="tab-btn" onclick="showTab('chars', this)">2. Character Sheet</button>
+      <button class="tab-btn" onclick="showTab('gallery', this)">3. Backgrounds & Props</button>
+      <button class="tab-btn" onclick="showTab('sandbox', this)">4. Live Movement Sandbox</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: BRAND BOARD -->
+    <section id="tab-brand" class="panel active">
+      <div class="brand-grid">
+        <div>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch-box" style="background:#0B0D14"></div><div class="swatch-name">Midnight Base</div><div class="swatch-hex">#0B0D14</div></div>
+            <div class="swatch"><div class="swatch-box" style="background:#161B26"></div><div class="swatch-name">Slate Shadow</div><div class="swatch-hex">#161B26</div></div>
+            <div class="swatch"><div class="swatch-box" style="background:#E63946"></div><div class="swatch-name">Eerie Crimson</div><div class="swatch-hex">#E63946</div></div>
+            <div class="swatch"><div class="swatch-box" style="background:#F4C430"></div><div class="swatch-name">Envy Amber</div><div class="swatch-hex">#F4C430</div></div>
+            <div class="swatch"><div class="swatch-box" style="background:#8D99AE"></div><div class="swatch-name">Spectral Mist</div><div class="swatch-hex">#8D99AE</div></div>
+            <div class="swatch"><div class="swatch-box" style="background:#F8F9FA"></div><div class="swatch-name">Caption White</div><div class="swatch-hex">#F8F9FA</div></div>
+          </div>
+          <div class="specimen">
+            <h3>Caption Parser & Safe-Zone Specimen</h3>
+            <p style="color:#8D99AE; font-size:13px; margin-bottom:14px;">
+              Unescaped Hinglish karaoke parser: <code>*word*</code> → crimson, <code>~word~</code> → amber, <code>bottom: 14%</code>.
+            </p>
+            <button class="btn primary" onclick="document.getElementById('ig-safe').classList.toggle('visible')">
+              Toggle Instagram Reels Safe-Zone Overlay
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-9x16">
+          <img src="../assets/backgrounds/bg_twilight_house.svg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+          <img src="../assets/props/torn_chappal_rope.svg" style="position:absolute;top:18px;left:50%;transform:translateX(-50%);width:96px;" />
+          <div class="vignette-layer"></div>
+          <div id="brand-watermark" class="watermark"></div>
+          <div id="brand-caption" class="caption-box"></div>
+          <div id="ig-safe" class="ig-safe-overlay visible">
+            <div class="ig-right-rail">IG REELS UI</div>
+            <div class="ig-bottom-ui">USERNAME / AUDIO BAR SAFE ZONE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHARACTER SHEET -->
+    <section id="tab-chars" class="panel">
+      <div class="ctrl-row">
+        <span style="color:#8D99AE;font-size:13px;align-self:center;">Narrator Expression:</span>
+        <button class="btn" onclick="setExpression('calm')">Calm Explain</button>
+        <button class="btn" onclick="setExpression('smirk')">Smirk Skeptical</button>
+        <button class="btn" onclick="setExpression('nervous')">Nervous Sweat</button>
+        <button class="btn" onclick="setExpression('terror')">Shrunk Pupils Terror</button>
+        <span style="color:#8D99AE;font-size:13px;align-self:center;margin-left:14px;">Mouth:</span>
+        <button class="btn" onclick="setMouth('closed')">Closed</button>
+        <button class="btn" onclick="setMouth('mid')">Mid</button>
+        <button class="btn" onclick="setMouth('open')">Open</button>
+      </div>
+      <div class="char-grid">
+        <div class="card">
+          <h3>Narrator Puppet (<code>narrator.svg</code>)</h3>
+          <div id="char-narrator-slot" style="background:#0B0D14;border-radius:10px;padding:10px;">
+            <svg viewBox="0 0 500 720" width="100%" height="380">
+              <g id="cs_narrator">
+                <path d="M120 430 Q250 385 380 430 L425 720 L75 720 Z" fill="#181E2C"/>
+                <rect x="218" y="345" width="64" height="88" rx="18" fill="#A36645"/>
+                <path d="M150 180 Q150 92 250 92 Q350 92 350 180 L345 275 Q340 365 250 375 Q160 365 155 275 Z" fill="#C98A63"/>
+                <path d="M140 208 Q128 115 198 72 Q252 46 312 74 Q372 108 360 208 Q340 148 308 142 Q272 132 248 158 Q220 132 184 146 Z" fill="#0E1118"/>
+                <g id="cs_brows">
+                  <path id="cs_brow_l" d="M178 192 Q204 182 228 192" fill="none" stroke="#0D1017" stroke-width="7" stroke-linecap="round"/>
+                  <path id="cs_brow_r" d="M272 192 Q296 182 322 192" fill="none" stroke="#0D1017" stroke-width="7" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="204" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+                <ellipse cx="296" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+                <g id="cs_pupils">
+                  <circle cx="204" cy="228" r="10" fill="#0B0D14"/>
+                  <circle cx="296" cy="228" r="10" fill="#0B0D14"/>
+                </g>
+                <path id="cs_sweat" d="M328 175 Q342 200 328 214 Q314 200 328 175 Z" fill="#8ECAE6" opacity="0"/>
+                <g id="cs_m_closed"><path d="M226 312 Q250 318 274 312" fill="none" stroke="#0B0D14" stroke-width="5" stroke-linecap="round"/></g>
+                <g id="cs_m_mid" opacity="0"><ellipse cx="250" cy="314" rx="20" ry="11" fill="#3B1219" stroke="#0B0D14" stroke-width="4"/></g>
+                <g id="cs_m_open" opacity="0"><ellipse cx="250" cy="318" rx="24" ry="20" fill="#2A090F" stroke="#0B0D14" stroke-width="4"/><ellipse cx="250" cy="329" rx="14" ry="6" fill="#E63946"/></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Envious Passerby (<code>envious_passerby.svg</code>)</h3>
+          <img src="../assets/characters/envious_passerby.svg" style="width:100%;height:380px;object-fit:contain;background:#0B0D14;border-radius:10px;" />
+        </div>
+        <div class="card">
+          <h3>Shadow Entity (<code>shadow_entity.svg</code>)</h3>
+          <img src="../assets/characters/shadow_entity.svg" style="width:100%;height:380px;object-fit:contain;background:#0B0D14;border-radius:10px;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BACKGROUND & PROP GALLERY -->
+    <section id="tab-gallery" class="panel">
+      <div class="gallery-grid">
+        <div class="card"><h3>bg_twilight_house.svg</h3><img class="bg-thumb" src="../assets/backgrounds/bg_twilight_house.svg" /></div>
+        <div class="card"><h3>bg_threshold_gate.svg</h3><img class="bg-thumb" src="../assets/backgrounds/bg_threshold_gate.svg" /></div>
+        <div class="card"><h3>bg_montage_panels.svg</h3><img class="bg-thumb" src="../assets/backgrounds/bg_montage_panels.svg" /></div>
+        <div class="card"><h3>bg_narrator_room.svg</h3><img class="bg-thumb" src="../assets/backgrounds/bg_narrator_room.svg" /></div>
+      </div>
+      <div class="prop-grid">
+        <div class="card"><h3>torn_chappal_rope.svg</h3><img class="prop-thumb" src="../assets/props/torn_chappal_rope.svg" /></div>
+        <div class="card"><h3>nimbu_mirchi.svg</h3><img class="prop-thumb" src="../assets/props/nimbu_mirchi.svg" /></div>
+        <div class="card"><h3>red_reticle_lock.svg</h3><img class="prop-thumb" src="../assets/props/red_reticle_lock.svg" /></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE MOVEMENT SANDBOX -->
+    <section id="tab-sandbox" class="panel">
+      <div class="sandbox-layout">
+        <div id="sb-stage" class="stage-9x16">
+          <div id="sb-cam" style="position:absolute;inset:-10px;">
+            <img id="sb-bg" src="../assets/backgrounds/bg_narrator_room.svg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+            <!-- Flicker dark overlay -->
+            <div id="sb-bulb-dim" style="position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;"></div>
+            <!-- Shadow creeping from door -->
+            <img id="sb-shadow" src="../assets/characters/shadow_entity.svg" style="position:absolute;right:12px;bottom:140px;width:180px;opacity:0;transform:scale(0.7);" />
+            <!-- Chappal pendulum + Reticle -->
+            <img id="sb-chappal" src="../assets/props/torn_chappal_rope.svg" style="position:absolute;top:16px;left:50%;transform:translateX(-50%);width:104px;transform-origin:50% 6%;opacity:0;" />
+            <img id="sb-reticle" src="../assets/props/red_reticle_lock.svg" style="position:absolute;top:42px;left:50%;transform:translateX(-50%);width:110px;opacity:0;" />
+            <!-- Envy beam -->
+            <svg id="sb-envy-beam" viewBox="0 0 360 640" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;">
+              <circle cx="180" cy="96" r="24" fill="none" stroke="#D4FF33" stroke-width="3" id="sb-ring-1"/>
+              <circle cx="180" cy="96" r="46" fill="none" stroke="#F4C430" stroke-width="2" id="sb-ring-2"/>
+              <path id="sb-beam-path" d="M60 450 Q140 280 180 105" fill="none" stroke="#D4FF33" stroke-width="4" stroke-dasharray="10 6"/>
+            </svg>
+            <!-- Narrator puppet -->
+            <div id="sb-narrator" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:290px;">
+              <svg viewBox="0 0 500 720" width="100%">
+                <path d="M120 430 Q250 385 380 430 L425 720 L75 720 Z" fill="#181E2C"/>
+                <g id="sb_head" style="transform-origin:250px 350px;">
+                  <rect x="218" y="345" width="64" height="88" rx="18" fill="#A36645"/>
+                  <path d="M150 180 Q150 92 250 92 Q350 92 350 180 L345 275 Q340 365 250 375 Q160 365 155 275 Z" fill="#C98A63"/>
+                  <path d="M140 208 Q128 115 198 72 Q252 46 312 74 Q372 108 360 208 Q340 148 308 142 Q272 132 248 158 Q220 132 184 146 Z" fill="#0E1118"/>
+                  <ellipse cx="204" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+                  <ellipse cx="296" cy="228" rx="26" ry="20" fill="#F8F9FA" stroke="#0B0D14" stroke-width="4"/>
+                  <g id="sb_pupils" style="transform-origin:250px 228px;">
+                    <circle cx="204" cy="228" r="10" fill="#0B0D14"/>
+                    <circle cx="296" cy="228" r="10" fill="#0B0D14"/>
+                  </g>
+                  <g id="sb_sweat" opacity="0">
+                    <path d="M328 175 Q342 200 328 214 Q314 200 328 175 Z" fill="#8ECAE6" stroke="#0B0D14" stroke-width="2"/>
+                  </g>
+                  <g id="sb_m_closed"><path d="M226 312 Q250 318 274 312" fill="none" stroke="#0B0D14" stroke-width="5" stroke-linecap="round"/></g>
+                  <g id="sb_m_mid" opacity="0"><ellipse cx="250" cy="314" rx="20" ry="11" fill="#3B1219" stroke="#0B0D14" stroke-width="4"/></g>
+                  <g id="sb_m_open" opacity="0"><ellipse cx="250" cy="318" rx="24" ry="20" fill="#2A090F" stroke="#0B0D14" stroke-width="4"/></g>
+                </g>
+              </svg>
+            </div>
+            <!-- Close-up Lunge Face + Claws -->
+            <svg id="sb-lunge" viewBox="0 0 500 720" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:center center;pointer-events:none;z-index:22;">
+              <rect x="0" y="0" width="500" height="720" fill="#020305" opacity="0.94"/>
+              <ellipse cx="170" cy="240" rx="52" ry="26" fill="#F8F9FA" stroke="#E63946" stroke-width="8"/>
+              <ellipse cx="330" cy="240" rx="52" ry="26" fill="#F8F9FA" stroke="#E63946" stroke-width="8"/>
+              <circle cx="170" cy="240" r="10" fill="#000000"/>
+              <circle cx="330" cy="240" r="10" fill="#000000"/>
+              <path d="M120 370 Q250 490 380 370 Q250 420 120 370 Z" fill="#E63946"/>
+              <path d="M20 710 L85 450 L110 710 M115 710 L155 430 L180 710 M320 710 L345 430 L385 710 M390 710 L415 450 L480 710" fill="#000000" stroke="#E63946" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="vignette-layer"></div>
+          <div id="sb-strobe" class="strobe-layer"></div>
+          <div id="sb-endcard" class="endcard-layer">CHAPPAL LATKANI THI...</div>
+        </div>
+
+        <div class="sandbox-controls">
+          <button class="btn primary" onclick="animIdleLipSync()">1. Idle Breathing + Lip-Sync Flap</button>
+          <button class="btn" onclick="animChappalSwing()">2. Chappal Pendulum Wind Swing</button>
+          <button class="btn" onclick="animEnvyPulse()">3. Envious Eye-Beam + Ring Pulse</button>
+          <button class="btn" onclick="animBulbAndShadow()">4. Bulb Double-Flicker + Shadow Creep</button>
+          <button class="btn" style="border-color:#E63946;color:#E63946;" onclick="animJumpscareCut()">5. 2-Frame Strobe Jumpscare -> End Card</button>
+          <button class="btn" onclick="resetSandbox()">Reset Stage</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Unescaped JSON caption parser: *red* and ~amber~
+    function formatCaption(raw) {
+      return raw
+        .replace(/\\"/g, '"')
+        .replace(/\*([^*]+)\*/g, '<span class="hl-red">$1</span>')
+        .replace(/~([^~]+)~/g, '<span class="hl-amber">$1</span>');
+    }
+    document.getElementById('brand-caption').innerHTML =
+      formatCaption('ek *fati chappal* kyun latki?');
+
+    function setMouth(shape) {
+      ['closed', 'mid', 'open'].forEach(s => {
+        document.getElementById('cs_m_' + s).setAttribute('opacity', s === shape ? '1' : '0');
+      });
+    }
+
+    function setExpression(mode) {
+      const pupils = document.querySelectorAll('#cs_pupils circle');
+      const sweat = document.getElementById('cs_sweat');
+      const bl = document.getElementById('cs_brow_l');
+      const br = document.getElementById('cs_brow_r');
+      sweat.setAttribute('opacity', mode === 'nervous' || mode === 'terror' ? '1' : '0');
+      pupils.forEach(c => c.setAttribute('r', mode === 'terror' ? '4' : '10'));
+      if (mode === 'smirk') {
+        bl.setAttribute('d', 'M178 196 Q204 190 228 196');
+        br.setAttribute('d', 'M272 186 Q296 172 322 186');
+      } else if (mode === 'terror' || mode === 'nervous') {
+        bl.setAttribute('d', 'M178 178 Q204 166 228 182');
+        br.setAttribute('d', 'M272 182 Q296 166 322 178');
+      } else {
+        bl.setAttribute('d', 'M178 192 Q204 182 228 192');
+        br.setAttribute('d', 'M272 192 Q296 182 322 192');
+      }
+    }
+
+    let activeTl = null;
+    function resetSandbox() {
+      if (activeTl) activeTl.kill();
+      gsap.set('#sb-cam', { x: 0, y: 0, rotation: 0, scale: 1, filter: 'none' });
+      gsap.set('#sb-bulb-dim', { opacity: 0 });
+      gsap.set('#sb-shadow', { opacity: 0, x: 0, y: 0, scale: 0.7 });
+      gsap.set('#sb-chappal', { opacity: 0, rotation: 0 });
+      gsap.set('#sb-reticle', { opacity: 0, rotation: 0, scale: 1 });
+      gsap.set('#sb-envy-beam', { opacity: 0 });
+      gsap.set('#sb-lunge', { opacity: 0, scale: 0.3 });
+      gsap.set('#sb-strobe', { opacity: 0, mixBlendMode: 'normal' });
+      gsap.set('#sb-endcard', { opacity: 0, color: '#E63946' });
+      gsap.set('#sb_head', { rotation: 0, x: 0 });
+      gsap.set('#sb_pupils', { scale: 1 });
+      gsap.set('#sb_sweat', { opacity: 0 });
+      gsap.set('#sb-narrator', { opacity: 1 });
+      ['closed', 'mid', 'open'].forEach(s => document.getElementById('sb_m_' + s).setAttribute('opacity', s === 'closed' ? '1' : '0'));
+    }
+
+    function animIdleLipSync() {
+      resetSandbox();
+      activeTl = gsap.timeline({ repeat: -1 });
+      activeTl.to('#sb_head', { y: -4, rotation: 0.8, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0);
+      const seq = ['mid', 'open', 'mid', 'closed', 'open', 'mid', 'closed'];
+      seq.forEach((m, i) => {
+        activeTl.call(() => {
+          ['closed', 'mid', 'open'].forEach(s => document.getElementById('sb_m_' + s).setAttribute('opacity', s === m ? '1' : '0'));
+        }, null, i * 0.14);
+      });
+    }
+
+    function animChappalSwing() {
+      resetSandbox();
+      gsap.set('#sb-narrator', { opacity: 0.25 });
+      gsap.set('#sb-chappal', { opacity: 1, rotation: -12 });
+      activeTl = gsap.timeline({ repeat: -1, yoyo: true });
+      activeTl.to('#sb-chappal', { rotation: 12, duration: 1.6, ease: 'sine.inOut' });
+    }
+
+    function animEnvyPulse() {
+      resetSandbox();
+      gsap.set('#sb-narrator', { opacity: 0.15 });
+      gsap.set(['#sb-chappal', '#sb-reticle', '#sb-envy-beam'], { opacity: 1 });
+      activeTl = gsap.timeline({ repeat: -1 });
+      activeTl.fromTo('#sb-reticle', { rotation: 0, scale: 1.15 }, { rotation: 180, scale: 0.95, duration: 1.1, ease: 'power2.out' }, 0);
+      activeTl.fromTo('#sb-ring-1', { attr: { r: 16 }, opacity: 1 }, { attr: { r: 65 }, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0);
+      activeTl.fromTo('#sb-ring-2', { attr: { r: 22 }, opacity: 0.9 }, { attr: { r: 95 }, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.2);
+      activeTl.fromTo('#sb-beam-path', { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 1.1, ease: 'none' }, 0);
+    }
+
+    function animBulbAndShadow() {
+      resetSandbox();
+      activeTl = gsap.timeline();
+      activeTl
+        .to('#sb-bulb-dim', { opacity: 0.85, duration: 0.06 })
+        .to('#sb-bulb-dim', { opacity: 0.1, duration: 0.08 })
+        .to('#sb-bulb-dim', { opacity: 0.9, duration: 0.05 })
+        .to('#sb-bulb-dim', { opacity: 0.35, duration: 0.15 })
+        .to('#sb-shadow', { opacity: 0.95, x: -45, scale: 1.05, duration: 2.2, ease: 'power1.inOut' });
+    }
+
+    function animJumpscareCut() {
+      resetSandbox();
+      gsap.set('#sb-shadow', { opacity: 0.95, x: -45, scale: 1.05 });
+      activeTl = gsap.timeline();
+      activeTl
+        .to('#sb_pupils', { scale: 0.45, duration: 0.18, ease: 'power2.out' }, 0)
+        .to('#sb_sweat', { opacity: 1, duration: 0.15 }, 0.1)
+        .to('#sb_head', { rotation: 10, x: 8, duration: 0.35, ease: 'power1.inOut' }, 0.2)
+        .set('#sb-lunge', { opacity: 1, scale: 0.3 }, 0.70)
+        .to('#sb-lunge', { scale: 2.8, duration: 0.18, ease: 'power4.in' }, 0.70)
+        .to('#sb-cam', { x: 18, y: -15, duration: 0.03, yoyo: true, repeat: 6 }, 0.70)
+        .set('#sb-cam', { filter: 'invert(1) contrast(2.2)' }, 0.84)
+        .set('#sb-strobe', { background: '#FFFFFF', mixBlendMode: 'difference', opacity: 0.95 }, 0.84)
+        .set('#sb-strobe', { background: '#E63946', mixBlendMode: 'hard-light', opacity: 0.9 }, 0.88)
+        .set('#sb-cam', { filter: 'none' }, 0.92)
+        .set('#sb-strobe', { opacity: 0 }, 0.92)
+        .set('#sb-endcard', { opacity: 1, color: 'transparent' }, 0.92)
+        .to('#sb-endcard', { color: '#E63946', duration: 0.45, ease: 'power2.out' }, 2.12);
+    }
+  </script>
+</body>
+</html>

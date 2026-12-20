@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="skyTwilight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05070C"/>
+      <stop offset="55%" stop-color="#0E1320"/>
+      <stop offset="100%" stop-color="#171E2E"/>
+    </linearGradient>
+    <radialGradient id="winGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F4A261" stop-opacity="0.18"/>
+    </radialGradient>
+    <linearGradient id="dampStain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07090F" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0B0E17" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fogLayer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8D99AE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8D99AE" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#skyTwilight)"/>
+  <!-- Moon halo -->
+  <circle cx="840" cy="300" r="68" fill="#8D99AE" opacity="0.14"/>
+  <!-- Utility poles & sagging power lines -->
+  <line x1="90" y1="120" x2="90" y2="1520" stroke="#080A10" stroke-width="14"/>
+  <line x1="55" y1="190" x2="125" y2="190" stroke="#080A10" stroke-width="8"/>
+  <path d="M90 190 Q540 275 1080 215" fill="none" stroke="#080A10" stroke-width="3.5" opacity="0.8"/>
+  <path d="M90 225 Q540 315 1080 265" fill="none" stroke="#080A10" stroke-width="2.5" opacity="0.7"/>
+  <!-- Cracked Concrete Bungalow -->
+  <rect x="115" y="760" width="850" height="720" fill="#121723" stroke="#07090E" stroke-width="8"/>
+  <rect x="85" y="720" width="910" height="44" fill="#1B2233" stroke="#07090E" stroke-width="6"/>
+  <rect x="480" y="575" width="440" height="145" fill="#141926" stroke="#07090E" stroke-width="6"/>
+  <!-- Damp concrete wall stains & plaster cracks -->
+  <path d="M120 764 L260 764 L245 960 Q210 920 170 980 L120 920 Z" fill="url(#dampStain)"/>
+  <path d="M740 764 L960 764 L960 1010 Q890 950 830 1020 L760 940 Z" fill="url(#dampStain)"/>
+  <path d="M210 820 L235 865 L220 910 L252 955" fill="none" stroke="#07090E" stroke-width="3" opacity="0.75"/>
+  <path d="M845 1090 L820 1140 L842 1190 L815 1235" fill="none" stroke="#07090E" stroke-width="3" opacity="0.7"/>
+  <!-- Glowing warm windows -->
+  <rect x="200" y="880" width="215" height="225" fill="url(#winGlow)" stroke="#07090E" stroke-width="8"/>
+  <rect x="665" y="880" width="215" height="205" fill="url(#winGlow)" stroke="#07090E" stroke-width="8"/>
+  <rect x="535" y="610" width="320" height="78" fill="url(#winGlow)" stroke="#07090E" stroke-width="6"/>
+  <!-- Window light spill on wet ground -->
+  <polygon points="200,1480 415,1480 460,1850 150,1850" fill="#F4A261" opacity="0.06"/>
+  <polygon points="665,1480 880,1480 930,1850 610,1850" fill="#F4A261" opacity="0.06"/>
+  <!-- Entrance door -->
+  <rect x="445" y="1165" width="190" height="315" fill="#06080D" stroke="#262E42" stroke-width="6"/>
+  <!-- Wet street & path -->
+  <rect x="0" y="1480" width="1080" height="440" fill="#090C13"/>
+  <polygon points="445,1480 635,1480 880,1920 200,1920" fill="#101521"/>
+  <!-- Diagonal rain streaks -->
+  <g stroke="#8D99AE" stroke-width="2" opacity="0.22" stroke-linecap="round">
+    <line x1="120" y1="90" x2="60" y2="320"/><line x1="340" y1="40" x2="275" y2="290"/>
+    <line x1="620" y1="120" x2="560" y2="380"/><line x1="910" y1="70" x2="845" y2="340"/>
+    <line x1="220" y1="480" x2="155" y2="750"/><line x1="780" y1="420" x2="715" y2="690"/>
+    <line x1="460" y1="880" x2="395" y2="1150"/><line x1="980" y1="790" x2="915" y2="1060"/>
+    <line x1="150" y1="1280" x2="85" y2="1550"/><line x1="690" y1="1320" x2="625" y2="1590"/>
+  </g>
+  <!-- Drifting fog -->
+  <rect x="0" y="1280" width="1080" height="640" fill="url(#fogLayer)"/>
+  <!-- Foreground top hook -->
+  <path d="M540 0 L540 90 Q540 120 568 120 Q595 120 595 92" fill="none" stroke="#4A5568" stroke-width="10" stroke-linecap="round"/>
+</svg>

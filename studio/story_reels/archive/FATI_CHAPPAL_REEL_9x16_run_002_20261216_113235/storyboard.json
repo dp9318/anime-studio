@@ -1,0 +1,130 @@
+{
+  "title": "Fati Chappal",
+  "channel_handle": "",
+  "end_card_text": "CHAPPAL LATKANI THI...",
+  "end_card_subtext": "PART 2?",
+  "end_card_black_hold_sec": 1.4,
+  "end_card_fade_sec": 0.5,
+  "end_card_hold_sec": 2.4,
+  "silence_before_lunge_sec": 0.70,
+  "beats": [
+    {
+      "id": "beat_01_cold_open",
+      "bg": "bg_twilight_house.svg",
+      "scene_type": "hook_chappal",
+      "expression": "calm_explain",
+      "spoken_text": "Ek paanch crore ka naya bangla... chamakti lights... aur darwaze par latki ek gandi, *fati hui chappal*. Bachpan mein mujhe lagta tha log bas pagal hain.",
+      "tts_hindi": "एक पाँच करोड़ का नया बंगला... चमकती लाइट्स... और दरवाज़े पर लटकी एक गंदी, फटी हुई चप्पल। बचपन में मुझे लगता था लोग बस पागल हैं।",
+      "voice_style": "hook_mystery",
+      "pre_pause_ms": 250,
+      "post_pause_ms": 650,
+      "mood": "melancholy_sparse",
+      "sfx_cues": [
+        { "sfx": "horror/deep_sub_hook_boom", "offset_ms": 50, "gain_db": -6 },
+        { "sfx": "ambience/heavy_rain_window", "offset_ms": 0, "gain_db": -18 },
+        { "sfx": "horror/horror_drone", "offset_ms": 400, "gain_db": -18 }
+      ]
+    },
+    {
+      "id": "beat_02_pattern",
+      "bg": "bg_montage_panels.svg",
+      "scene_type": "montage_panels",
+      "expression": "calm_explain",
+      "spoken_text": "Bachche ko ~kaala teeka~, dukaan par ~nimbu-mirchi~, ya truck ke peeche purana joota—hum sabne ise sirf *andhvishwas* kehkar uda diya.",
+      "tts_hindi": "बच्चे को kaala teeka, दुकान पर नींबू-मिर्ची, या ट्रक के पीछे पुराना जूता... हम सबने इसे सिर्फ़ अंधविश्वास कहकर उड़ा दिया।",
+      "voice_style": "narrative",
+      "pre_pause_ms": 200,
+      "post_pause_ms": 550,
+      "mood": "melancholy_sparse",
+      "sfx_cues": [
+        { "sfx": "horror/paper_flick", "offset_ms": 50, "gain_db": -12 },
+        { "sfx": "horror/paper_flick", "offset_ms": 2400, "gain_db": -12 }
+      ]
+    },
+    {
+      "id": "beat_03_mind_trick",
+      "bg": "bg_threshold_gate.svg",
+      "scene_type": "envy_passerby",
+      "expression": "calm_explain",
+      "spoken_text": "Pehle mujhe laga yeh bas psychology hai—*Visual Decoy*. Insani dimaag sundar cheez se zyada ajeeb aur gandi cheez ko pehle pakadta hai. Jalan bhari nazar ghar tak pahunchne se pehle hi us *chappal* par atak kar toot jaati hai.",
+      "tts_hindi": "पहले मुझे लगा ये बस साइकोलॉजी है, विज़ुअल डिकॉय। इंसानी दिमाग़ सुंदर चीज़ से ज़्यादा अजीब और गंदी चीज़ को पहले पकड़ता है। जलन भरी नज़र घर तक पहुँचने से पहले ही उस चप्पल पर अटक कर टूट जाती है।",
+      "voice_style": "narrative",
+      "pre_pause_ms": 200,
+      "post_pause_ms": 600,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "radio/signal_lock_tone", "offset_ms": 1800, "gain_db": -18 },
+        { "sfx": "horror/deep_sub_hook_boom", "offset_ms": 4200, "gain_db": -11 }
+      ]
+    },
+    {
+      "id": "beat_04_darker_rule",
+      "bg": "bg_threshold_gate.svg",
+      "scene_type": "alakshmi_threshold",
+      "expression": "nervous_sweat",
+      "spoken_text": "Par gaon ke bujurg ek doosri baat kehte hain. Unke hisaab se *buri nazar* sirf jalan nahi hoti... woh ek *bhookhi shakti* hai. Darwaze par purani, zameen se judi chappal taang kar use ~chaukhat~ par hi baandh diya jaata hai—taaki woh andar na aa sake.",
+      "tts_hindi": "पर गाँव के बुज़ुर्ग एक दूसरी बात कहते हैं। उनके हिसाब से बुरी नज़र सिर्फ़ जलन नहीं होती... वो एक भूखी शक्ति है। दरवाज़े पर पुरानी, ज़मीन से जुड़ी चप्पल टाँग कर उसे चौखट पर ही बाँध दिया जाता है, ताकि वो अंदर ना आ सके।",
+      "voice_style": "suspense_low",
+      "pre_pause_ms": 220,
+      "post_pause_ms": 700,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "ambience/distant_city_wind", "offset_ms": 0, "gain_db": -16 },
+        { "sfx": "horror/distant_dog_bark", "offset_ms": 3800, "gain_db": -14 }
+      ]
+    },
+    {
+      "id": "beat_05_dare",
+      "bg": "bg_narrator_room.svg",
+      "scene_type": "narrator_smirk",
+      "expression": "smirk_skeptical",
+      "spoken_text": "Pichle hafte jab hum naye ghar mein shift hue, toh meri dadi ne bhi darwaze par ek purani chappal taang di. Mujhe yeh sab bekaar laga... toh aaj shaam maine chupchaap woh *chappal utaar kar fenk di*.",
+      "tts_hindi": "पिछले हफ़्ते जब हम नए घर में शिफ़्ट हुए, तो मेरी दादी ने भी दरवाज़े पर एक पुरानी चप्पल टाँग दी। मुझे ये सब बेकार लगा... तो आज शाम मैंने चुपचाप वो चप्पल उतार कर फेंक दी।",
+      "voice_style": "smirk_casual",
+      "pre_pause_ms": 220,
+      "post_pause_ms": 650,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "horror/clock_tick", "offset_ms": 200, "gain_db": -14 },
+        { "sfx": "horror/clock_tick", "offset_ms": 2400, "gain_db": -14 },
+        { "sfx": "ambience/heavy_rain_window", "offset_ms": 0, "gain_db": -20 }
+      ]
+    },
+    {
+      "id": "beat_06_creep",
+      "bg": "bg_narrator_room.svg",
+      "scene_type": "room_creep",
+      "expression": "nervous_sweat",
+      "spoken_text": "Ab raat ke *teen baje* hain. Bahar ki baarish achanak ruk gayi hai. Pata nahi kyun... par kamra ekdum thanda ho gaya hai. Aur pichle paanch minute se... darwaze ke bahar *kisi ke chalne ki aawaz* aa rahi hai...",
+      "tts_hindi": "अब रात के तीन बजे हैं। बाहर की बारिश अचानक रुक गई है। पता नहीं क्यों... पर कमरा एकदम ठंडा हो गया है। और पिछले पाँच मिनट से... दरवाज़े के बाहर किसी के चलने की आवाज़ आ रही है...",
+      "voice_style": "suspense_low",
+      "pre_pause_ms": 250,
+      "post_pause_ms": 700,
+      "mood": "dread_tension",
+      "sfx_cues": [
+        { "sfx": "horror/clock_tick", "offset_ms": 200, "gain_db": -14 },
+        { "sfx": "horror/door_creak", "offset_ms": 2200, "gain_db": -14 },
+        { "sfx": "horror/bulb_flicker", "offset_ms": 3800, "gain_db": -12 },
+        { "sfx": "horror/bulb_flicker", "offset_ms": 6000, "gain_db": -12 },
+        { "sfx": "horror/footsteps", "offset_ms": 5200, "gain_db": -8 }
+      ]
+    },
+    {
+      "id": "beat_07_denial",
+      "bg": "bg_narrator_room.svg",
+      "scene_type": "terror_jumpscare",
+      "expression": "nervous_to_terror",
+      "spoken_text": "Haha... pakka bas hawa hogi. Yeh sab bas dimaag ka veham hai... dekho, yahan sab bilkul—",
+      "tts_hindi": "हाहा... पक्का बस हवा होगी। ये सब बस दिमाग़ का वहम है... देखो, यहाँ सब बिल्कुल",
+      "voice_style": "horror_whisper_cut",
+      "cut_mid_sentence": true,
+      "pre_pause_ms": 200,
+      "post_pause_ms": 0,
+      "mood": "silence_drop",
+      "sfx_cues": [
+        { "sfx": "horror/clock_tick", "offset_ms": 300, "gain_db": -15 },
+        { "sfx": "horror/clock_tick", "offset_ms": 2300, "gain_db": -15 }
+      ]
+    }
+  ]
+}

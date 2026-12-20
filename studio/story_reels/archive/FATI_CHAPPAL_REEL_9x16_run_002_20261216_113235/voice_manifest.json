@@ -1,0 +1,79 @@
+[
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3205.5,
+    "duration_sec": 3.11,
+    "voice_style": "hook_mystery",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_01_hook"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3257.0,
+    "duration_sec": 4.064,
+    "voice_style": "narrative",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_02_montage"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3267.2,
+    "duration_sec": 5.027,
+    "voice_style": "suspense_low",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_03_decoy"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3272.0,
+    "duration_sec": 3.824,
+    "voice_style": "suspense_low",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_04_passerby"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3274.7,
+    "duration_sec": 5.471,
+    "voice_style": "suspense_low",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_05_alakshmi"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3249.5,
+    "duration_sec": 5.324,
+    "voice_style": "smirk_casual",
+    "cut_mid_sentence": false,
+    "edge_tts_used": false,
+    "beat_id": "beat_06_narrator_rule"
+  },
+  {
+    "backend": "ResembleAI/ChatterboxMultilingualTTS",
+    "quantization": "fp32/mixed-cuda",
+    "device": "cuda",
+    "peak_vram_mb": 3227.6,
+    "duration_sec": 4.985,
+    "voice_style": "horror_whisper_cut",
+    "cut_mid_sentence": true,
+    "edge_tts_used": false,
+    "beat_id": "beat_07_terror_lunge"
+  }
+]

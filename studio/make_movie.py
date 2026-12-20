@@ -23,8 +23,11 @@ from typing import Any
 # Allow importing sibling studio modules when executed from repo root or studio/
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compose_bgm  # noqa: E402
+import post_process as pp  # noqa: E402
 import prompt_compiler as pc  # noqa: E402
+import qc_preview  # noqa: E402
 import render_shot as rs  # noqa: E402
+import voice_engine as ve  # noqa: E402
 
 
 DEFAULT_CHARACTERS_DB = Path("studio/characters.json")
@@ -89,24 +92,8 @@ def build_shot_prompt(
     shot: dict[str, Any],
     characters: dict[str, dict[str, str]],
 ) -> tuple[str, str]:
-    """Compile Danbooru-tag positive & negative prompts via prompt_compiler."""
-    char_tags: list[str] = []
-    for char_id in shot.get("characters", []):
-        char = characters.get(char_id, {})
-        tags = (char.get("danbooru_tags") or char.get("visual_prompt") or "").strip()
-        if tags:
-            char_tags.append(tags)
-
-    action_tags = (shot.get("action_tags") or shot.get("prompt") or "").strip()
-    if style_prefix and style_prefix in action_tags:
-        action_tags = action_tags.replace(style_prefix, "").strip(" ,.")
-
-    return pc.compile_prompts(
-        character_tags=char_tags,
-        action_composition_tags=action_tags,
-        lighting_palette_tags=(shot.get("lighting_tags") or "").strip(),
-        act=shot.get("act", "default"),
-    )
+    """Compile Danbooru-tag positive & negative prompts via schema-driven prompt_compiler."""
+    return pc.compile_shot_prompts(shot, characters)
 
 
 def mix_master_audio(
@@ -145,7 +132,7 @@ def mix_master_audio(
     idx = 1
     for item in dialogue_items:
         cmd.extend(["-i", str(item["audio_abs"])])
-        delay_ms = int(round(item["start"] * 1000))
+        delay_ms = int(round(item.get("audio_start", item["start"]) * 1000))
         lbl = f"[d{idx}]"
         filter_parts.append(
             f"[{idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
@@ -259,15 +246,16 @@ def write_hyperframes_project(
             )
 
         if item.get("dialogue"):
-            speaker_id = item.get("speaker_id") or ""
-            speaker_name = html.escape(item.get("speaker_name") or "")
             line = html.escape(item["dialogue"])
-            # Suppress speaker prefix for voiceover narration
-            prefix = "" if (speaker_id == "narrator" or not speaker_name) else f"{speaker_name}: "
+            sub_start = float(item.get("audio_start", item["start"]))
+            sub_dur = float(item.get("audio_duration") or item["duration"])
+            sp_id = item.get("speaker_id") or ""
+            is_italic = sp_id in ("narrator", "future_ren") or bool(item.get("is_offscreen"))
+            cls = "anime-subtitle is-italic" if is_italic else "anime-subtitle"
             caption_tags.append(
-                f'      <div id="cap-{shot_id}" class="anime-subtitle" '
-                f'data-start="{start}" data-duration="{dur}" data-track-index="2">'
-                f'{prefix}{line}</div>'
+                f'      <div id="cap-{shot_id}" class="{cls}" '
+                f'data-start="{sub_start:.2f}" data-duration="{sub_dur:.2f}" data-track-index="2">'
+                f'{line}</div>'
             )
 
     if master_audio_rel:
@@ -301,20 +289,20 @@ def write_hyperframes_project(
         position: absolute;
         left: 8%;
         right: 8%;
-        bottom: 54px;
+        bottom: 6%;
         text-align: center;
-        font-size: 34px;
-        font-weight: 700;
-        line-height: 1.3;
-        color: #ffe866;
-        text-shadow:
-          -2px -2px 0 #000,
-           2px -2px 0 #000,
-          -2px  2px 0 #000,
-           2px  2px 0 #000,
-           0px  4px 8px rgba(0, 0, 0, 0.85);
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.32;
+        color: #F4F4F0;
+        -webkit-text-stroke: 2px #0b0d12;
+        paint-order: stroke fill;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.88);
         z-index: 10;
         pointer-events: none;
+      }}
+      .anime-subtitle.is-italic {{
+        font-style: italic;
       }}
     </style>
   </head>
@@ -350,7 +338,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--scale", type=int, default=2, choices=[2, 3, 4], help="Real-ESRGAN scale (2 -> 1536x864)")
     parser.add_argument("--steps", type=int, default=14, help="KSampler steps (default: 14)")
     parser.add_argument("--cfg", type=float, default=6.5, help="CFG scale (default: 6.5)")
+    parser.add_argument("--tts-backend", default="chatterbox", choices=["chatterbox", "kokoro", "edge-tts"], help="Primary TTS backend")
     parser.add_argument("--no-bgm", action="store_true", help="Disable background music track")
+    parser.add_argument("--only-shots", help="Comma-separated shot IDs to selectively render/re-roll")
+    parser.add_argument("--qc-only", action="store_true", help="Render 1-frame QC previews + qc_grid.png and stop")
     parser.add_argument("--force-render", action="store_true", help="Re-render shots even if MP4 already exists")
     parser.add_argument("--skip-render", action="store_true", help="Skip ComfyUI/Real-ESRGAN shot rendering")
     parser.add_argument("--render-hyperframes", action="store_true", help="Run HyperFrames GPU render at the end")
@@ -380,6 +371,35 @@ def main() -> int:
     timeline: list[dict[str, Any]] = []
     cursor = 0.0
 
+    lang = storyboard.get("lang", "en")
+    only_shots = {s.strip() for s in args.only_shots.split(",") if s.strip()} if args.only_shots else None
+
+    if args.qc_only:
+        qc_root = args.renders_root / "qc_frames"
+        for idx, shot in enumerate(storyboard.get("shots", []), start=1):
+            shot_id = shot.get("id") or f"shot_{idx:03d}"
+            if only_shots and shot_id not in only_shots:
+                continue
+            pos_prompt, neg_prompt = build_shot_prompt(style_prefix, shot, characters)
+            rs.render_shot(
+                prompt=pos_prompt,
+                negative_prompt=neg_prompt,
+                shot_name=shot_id,
+                out_root=qc_root,
+                comfyui_url=args.comfyui_url,
+                motion_mode="cinematic_still",
+                seed=int(shot.get("seed", 199500 + idx)),
+                scale=2,
+                blocking_preset=shot.get("blocking_preset"),
+                control_strength=float(shot.get("control_strength", 0.60)),
+                control_end=float(shot.get("control_end", 0.65)),
+                skip_mp4=True,
+            )
+        qc_preview.build_qc_grid(qc_root, args.renders_root / "qc_grid.png")
+        return 0
+
+    # Pass 1: Synthesize all dialogue stems sequentially first so TTS never collides with ComfyUI VRAM
+    shot_audio_meta: list[dict[str, Any]] = []
     for idx, shot in enumerate(storyboard.get("shots", []), start=1):
         shot_id = shot.get("id") or f"shot_{idx:03d}"
         dialogue = (shot.get("dialogue") or "").strip()
@@ -388,18 +408,56 @@ def main() -> int:
 
         audio_abs: Path | None = None
         audio_dur = 0.0
+        pre_pause_s = float(shot.get("pre_pause_ms", 150)) / 1000.0 if dialogue else 0.0
+        post_pause_s = float(shot.get("post_pause_ms", int(dialogue_pad * 1000))) / 1000.0 if dialogue else 0.0
+        sub_hide = bool(shot.get("subtitle_hide", False))
         if dialogue:
-            voice = speaker_char.get("voice", "en-US-AndrewNeural")
-            audio_dest = assets_dir / f"{shot_id}.mp3"
-            synthesize_dialogue(dialogue, voice, audio_dest)
+            audio_dest = assets_dir / f"{shot_id}.wav"
+            v_meta = ve.synthesize_line(
+                text=dialogue,
+                output_path=audio_dest,
+                backend=args.tts_backend,
+                character_cfg=speaker_char,
+                emotion=shot.get("emotion", "natural"),
+                exaggeration=shot.get("exaggeration"),
+                cfg_weight=shot.get("cfg_weight"),
+                lang=lang,
+            )
+            if v_meta.get("subtitle_hide"):
+                sub_hide = True
             audio_dur = probe_duration(audio_dest)
             audio_abs = audio_dest
+        shot_audio_meta.append({
+            "shot": shot,
+            "shot_id": shot_id,
+            "dialogue": "" if sub_hide else dialogue,
+            "speaker_id": speaker_id,
+            "speaker_char": speaker_char,
+            "audio_abs": audio_abs,
+            "audio_dur": audio_dur,
+            "pre_pause_s": pre_pause_s,
+            "post_pause_s": post_pause_s,
+        })
 
-        shot_duration = max(min_shot_dur, audio_dur + dialogue_pad if dialogue else min_shot_dur)
+    ve.unload_tts_models()
+
+    for idx, meta in enumerate(shot_audio_meta, start=1):
+        shot = meta["shot"]
+        shot_id = meta["shot_id"]
+        dialogue = meta["dialogue"]
+        speaker_id = meta["speaker_id"]
+        speaker_char = meta["speaker_char"]
+        audio_abs = meta["audio_abs"]
+        audio_dur = meta["audio_dur"]
+        pre_pause_s = meta["pre_pause_s"]
+        post_pause_s = meta["post_pause_s"]
+
+        shot_duration = max(min_shot_dur, pre_pause_s + audio_dur + post_pause_s if dialogue else min_shot_dur)
         req_frames = max(12, min(16, int(math.ceil(shot_duration * cadence_fps))))
 
         shot_mp4 = args.renders_root / shot_id / f"{shot_id}.mp4"
-        if not args.skip_render and (args.force_render or not shot_mp4.exists()):
+        should_render = (not args.skip_render) and (not only_shots or shot_id in only_shots) and (args.force_render or not shot_mp4.exists())
+        if should_render:
             pos_prompt, neg_prompt = build_shot_prompt(style_prefix, shot, characters)
             motion_mode = shot.get("motion_mode", "animated_hero")
             ref_img = shot.get("ref_image")
@@ -427,6 +485,9 @@ def main() -> int:
                 atmosphere=shot.get("atmosphere", "rain"),
                 ref_image=ref_img,
                 denoise=float(shot.get("denoise", 0.66)),
+                blocking_preset=shot.get("blocking_preset"),
+                control_strength=float(shot.get("control_strength", 0.60)),
+                control_end=float(shot.get("control_end", 0.65)),
             )
 
         video_rel: str | None = None
@@ -439,6 +500,7 @@ def main() -> int:
             {
                 "id": shot_id,
                 "start": cursor,
+                "audio_start": cursor + pre_pause_s,
                 "duration": shot_duration,
                 "video_rel": video_rel,
                 "audio_abs": audio_abs,
@@ -474,6 +536,8 @@ def main() -> int:
     print(f"[movie] HyperFrames project generated at {movie_dir} ({len(timeline)} shots, {cursor:.2f}s, {output_fps}fps)")
 
     if args.render_hyperframes:
+        raw_export = movie_dir / "renders" / f"{slugify(title)}_raw.mp4"
+        final_export = movie_dir / "renders" / f"{slugify(title)}_final.mp4"
         cmd = [
             "npx",
             "--yes",
@@ -485,9 +549,13 @@ def main() -> int:
             "--browser-gpu",
             "--quality",
             "delivery",
+            "--output",
+            str(raw_export.resolve()),
         ]
         print(f"[hyperframes] Running: {' '.join(cmd)}")
         subprocess.run(cmd, cwd=str(movie_dir), shell=True, check=True)
+        pp.finish_video(raw_export, final_export, fade_in=1.0, fade_out=1.5)
+        print(f"[movie] Final finished export: {final_export}")
 
     return 0
 

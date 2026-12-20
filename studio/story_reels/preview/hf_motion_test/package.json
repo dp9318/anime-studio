@@ -1,0 +1,8 @@
+{
+  "name": "story-reels-motion-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "npx --yes hyperframes@0.10.29 render --fps 24 --gpu --browser-gpu --quality delivery --output ../motion_test_9x16.mp4"
+  }
+}
